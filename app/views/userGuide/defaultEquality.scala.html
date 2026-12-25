@@ -22,12 +22,13 @@
 <h1>Default equality</h1>
 <p>
 Scalactic defines a default <code>Equality</code> that treats arrays specially. Its <code>areEqual</code> method works by first
-calling <code>.deep</code> on any passed array, then calling <code>==</code> on the resulting left-hand object, passing in the resulting right-hand object.
+converting any passed array to a sequence, then calling <code>==</code> on the resulting left-hand object, passing in the resulting right-hand object.
 If a more specific implicit <code>Equality</code> is not available for the left-hand type in an <code>===</code> or <code>!==</code> expression, 
 default equality will be used.
 </p>
 <p>
-Here are some examples showing the special treatment of arrays:
+Here are some examples showing the special treatment of arrays. (The <code>: Any</code> is there because Scala 3 won't compile a comparison of an array
+with a list using <code>==</code>.)
 </p>
 
 <pre class="stExamples">
@@ -43,16 +44,13 @@ res0: Boolean = false
 scala&gt; Array(1, 2, 3) === Array(1, 2, 3)
 res1: Boolean = true
 
-scala&gt; Array(1, 2, 3) == List(1, 2, 3)
-&lt;console&gt;:14: warning: comparing values of types Array[Int] and List[Int] using `==' will always yield false
-              Array(1, 2, 3) == List(1, 2, 3)
-                             ^
+scala&gt; Array(1, 2, 3) == (List(1, 2, 3): Any)
 res2: Boolean = false
 
 scala&gt; Array(1, 2, 3) === List(1, 2, 3)
 res3: Boolean = true
 
-scala&gt; List(1, 2, 3) == Array(1, 2, 3)
+scala&gt; List(1, 2, 3) == (Array(1, 2, 3): Any)
 res4: Boolean = false
 
 scala&gt; List(1, 2, 3) === Array(1, 2, 3)

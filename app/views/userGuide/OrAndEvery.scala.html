@@ -239,7 +239,7 @@ Here's how the <code>parseAge</code> method might be written:
     <span class="stReserved">if</span> (age &gt;= 0) Good(age) <span class="stReserved">else</span> Bad(s&quot;&quot;&quot;&quot;${age}" is not a valid age&quot;&quot;&quot;)
   }
   <span class="stReserved">catch</span> {
-    <span class="stReserved">case</span> _: NumberFormatException =&gt; Bad(s&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;)
+    <span class="stReserved">case</span> _: NumberFormatException =&gt; Bad(s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;)
   }
 }
 </pre>
@@ -568,7 +568,7 @@ parseAge("-30").when(isRound, isDivBy3)
 
 <p>
 If the <code>Or</code> on which you call <code>when</code> is <code>Good</code>, and also passes all the validation functions (<em>i.e.</em>, the
-all return <code>None</code>), you again get the same <code>Or</code> back, but this time, a <code>Good</code> one:
+all return <code>Pass</code>), you again get the same <code>Or</code> back, but this time, a <code>Good</code> one:
 </p>
 
 <pre class="stHighlighted">
@@ -616,16 +616,17 @@ for (age &lt;- parseAge("31") when (isRound, isDivBy3)) yield age
 <h2>Much ado about <code>Nothing</code></h2>
 
 <p>
-Because <code>Or</code> has two types, but each of its two subtypes only takes a value of one or the other type, the Scala compiler will
-infer <code>Nothing</code> for the unspecified type:
+Because <code>Or</code> has two types, but each of its two subtypes only takes a value of one or the other type, the unspecified
+type is <code>Nothing</code>. A <code>Good[Int]</code> is an <code>Int</code> <code>Or</code> <code>Nothing</code>, and a <code>Bad[String]</code> is
+a <code>Nothing</code> <code>Or</code> <code>String</code>:
 </p>
 
 <pre class="stExamples">
 scala&gt; Good(3)
-res0: org.scalactic.Good[Int,Nothing] = Good(3)
+res0: org.scalactic.Good[Int] = Good(3)
 
 scala&gt; Bad("oops")
-res1: org.scalactic.Bad[Nothing,String] = Bad(oops)
+res1: org.scalactic.Bad[String] = Bad(oops)
 </pre>
 
 <p>
@@ -635,10 +636,10 @@ Sometimes, however, you may need to specify it. In such situations you can use t
 
 <pre class="stExamples">
 scala&gt; Good(3).orBad[String]
-res2: org.scalactic.Good[Int,String] = Good(3)
+res2: org.scalactic.Or[Int,String] = Good(3)
 
 scala&gt; Good[Int].orBad("oops")
-res3: org.scalactic.Bad[Int,String] = Bad(oops)
+res3: org.scalactic.Or[Int,String] = Bad(oops)
 </pre>
 
 <p>
@@ -646,11 +647,11 @@ If you want to specify both types, because you don't like the inferred type, you
 </p>
 
 <pre class="stExamples">
-scala&gt; Good[AnyVal, String](3)
-res4: org.scalactic.Good[AnyVal,String] = Good(3)
+scala&gt; Good[AnyVal](3).orBad[String]
+res4: org.scalactic.Or[AnyVal,String] = Good(3)
 
-scala&gt; Bad[Int, ErrorMessage]("oops")
-res5: org.scalactic.Bad[Int,org.scalactic.ErrorMessage] = Bad(oops)
+scala&gt; Good[Int].orBad[ErrorMessage]("oops")
+res5: org.scalactic.Or[Int,org.scalactic.ErrorMessage] = Bad(oops)
 </pre>
 
 <p>

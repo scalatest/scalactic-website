@@ -67,12 +67,24 @@ java.lang.IllegalStateException: <strong>connectionOpen was false</strong>
 </pre></p><p>Thus, whereas the <code>require</code> methods throw the Java platform's standard exception indicating a passed argument
 violated a precondition, <code>IllegalArgumentException</code>, the <code>requireState</code> methods throw the standard
 exception indicating an object's method was invoked when the object was in an inappropriate state for that method,
-<code>IllegalStateException</code>.</p><p>The <code>requireNonNull</code> method takes one or more variables as arguments and throws <code>NullPointerException</code>
+<code>IllegalStateException</code>.</p><p>The <code>requireNonNull</code> method takes one or more variables as arguments and throws <code>NullArgumentException</code>
 with an error messages that includes the variable names if any are <code>null</code>. Here's an example:</p><p><pre class="stREPL">
+scala&gt; val a = 1
+a: Int = 1
+
+scala&gt; val b = 2
+b: Int = 2
+
+scala&gt; val c = 3
+c: Int = 3
+
+scala&gt; val d = 4
+d: Int = 4
+
 scala&gt; val e: String = null
 e: String = null</p><p>scala&gt; val f: java.util.Date = null
 f: java.util.Date = null</p><p>scala&gt; requireNonNull(a, b, c, d, e, f)
-java.lang.NullPointerException: <strong>e and f were null</strong>
+org.scalactic.exceptions.NullArgumentException: <strong>e and f were null</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequireNonNull(Requirements.scala:101)
 	...
 </pre></p><p>Although trait <code>Requirements</code> can help you debug problems that occur in production, bear in mind that a much

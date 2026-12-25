@@ -24,7 +24,7 @@
 <p>
 Scalactic's <a href='@scaladocsPageUrl("org.scalactic.Equality")'><code>Equality</code></a> typeclass enables you to define
 alternate notions of equality for specified types that can be used with
-Scalactic's <code>===</code> and <code>!==</code> syntax (and <a href='@scalatestScaladocsPageUrl("org.scalatest.Matchers")'>ScalaTest's matcher</a>) syntax.
+Scalactic's <code>===</code> and <code>!==</code> syntax (and <a href='@scalatestScaladocsPageUrl("org.scalatest.matchers.should.Matchers")'>ScalaTest's matcher</a>) syntax.
 </p>
 
 <p>
@@ -69,7 +69,7 @@ the <code>age</code> <code>Double</code>s with a <a href="Tolerance">tolerance</
 scala&gt; import Tolerance._
 import Tolerance._
 
-scala&gt; implicit val personEq =
+scala&gt; implicit val personEq: Equality[Person] =
      |   new Equality[Person] {
      |     def areEqual(a: Person, b: Any): Boolean =
      |       b match {

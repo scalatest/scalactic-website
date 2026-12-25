@@ -45,16 +45,15 @@ Given this definition you could use it with the <a href="@routes.UserGuide.expli
 
 <pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalatest._
-<span class="stReserved">import</span> Matchers._
+<span class="stReserved">import</span> matchers.should.Matchers._
 <span class="stReserved">import</span> TypeCheckedTripleEquals._
 
 (2.1 should === (2.0)) (after being truncated)
 </pre>
 
 <p>
-Note that to use a <code>Normalization</code> with the <code>Explicitly</code> DSL, you'll need to be using either
-<a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a> or
-<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals", "3.0.9")'><code>ConversionCheckedTripleEquals</code></a>.
+Note that to use a <code>Normalization</code> with the <code>Explicitly</code> DSL, you'll need to be using
+<a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a>.
 If you're just using plain-old <a href='@scaladocsPageUrl("org.scalactic.TripleEquals")'><code>TripleEquals</code></a>,
 you'll need a <a href='@scaladocsPageUrl("org.scalactic.Uniformity")'><code>Uniformity</code></a> (described below), a <code>Normalization</code> subtrait.
 </p>
@@ -66,7 +65,7 @@ you can access the behavior by invoking <code>.norm</code> on <code>Double</code
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleNormalization = truncated
+<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleNormalization: Normalization[Double] = truncated
 <span class="stReserved">import</span> NormMethods._
 
 <span class="stReserved">val</span> d = 2.1
@@ -105,17 +104,17 @@ Given this definition you could use it with the <a href='@scaladocsPageUrl("org.
 
 <pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalatest._
-<span class="stReserved">import</span> Matchers._
+<span class="stReserved">import</span> matchers.should.Matchers._
 <br /><span class="stLiteral">2.1</span> should equal (<span class="stLiteral">2.0</span>) (after being truncated)
 </pre>
 
 <p>
-If you make the <code>truncated</code> <code>val</code> implicit and import or mix in the members of <a href='@scalatestScaladocsPageUrl("org.scalactic.NormMethods")'><code>NormMethods</code></a>,
+If you make the <code>truncated</code> <code>val</code> implicit and import or mix in the members of <a href='@scaladocsPageUrl("org.scalactic.NormMethods")'><code>NormMethods</code></a>,
 you can access the behavior by invoking <code>.norm</code> on <code>Double</code>s.
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleUniformity = truncated
+<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleUniformity: <span class="stType">Uniformity[Double]</span> = truncated
 <span class="stReserved">import</span> NormMethods._
 <br /><span class="stReserved">val</span> d = <span class="stLiteral">2.1</span>
 d.norm <span class="stLineComment">// returns 2.0</span>
@@ -125,11 +124,10 @@ d.norm <span class="stLineComment">// returns 2.0</span>
 As mentioned previously, by creating a <code>Uniformity</code> rather than just an instance of its supertype, <a href='@scaladocsPageUrl("org.scalactic.Normalization")'><code>Normalization</code></a>,
 it can be used more generally. For example, <code>Uniformity</code>s allow you to the <code>Explicitly</code> DSL with
 <a href='@scaladocsPageUrl("org.scalactic.TripleEquals")'><code>TripleEquals</code></a>, whereas <code>Normalization</code>s require
-<a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a> or
-<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals", "3.0.9")'><code>ConversionCheckedTripleEquals</code></a>.
+<a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a>.
 <code>Uniformity</code>s also enable you to use the <code>Explicitly</code> DSL with ScalaTest's <code>should</code> <code>===</code>, <code>equal</code>,
 and <code>contain</code> matcher syntax, whereas a plain <code>Normalization</code> can only be used with <code>should</code> <code>===</code>, and only
-under either <code>TypeCheckedTripleEquals</code> or <code>ConversionCheckedTripleEquals</code>.
+under <code>TypeCheckedTripleEquals</code>.
 </p>
 
 <p>

@@ -25,6 +25,27 @@
 <a href='@scaladocsPageUrl("org.scalactic.SnapshotSeq")'><code>SnapshotSeq</code></a>, whose <code>toString</code> lists the names
 and values of each argument.</p><p>The intended use case of this trait is to help you write debug and log
 messages that give a &quot;snapshot&quot; of program state. Here's an example:</p><p><pre class="stREPL">
+scala&gt; val a = 1
+a: Int = 1
+
+scala&gt; val b = 2
+b: Int = 2
+
+scala&gt; val c = 3
+c: Int = 3
+
+scala&gt; val d = 4
+d: Int = 4
+
+scala&gt; val e: String = null
+e: String = null
+
+scala&gt; val f: java.util.Date = null
+f: java.util.Date = null
+
+scala&gt; import org.scalactic._
+import org.scalactic._
+
 scala&gt; import Snapshots._
 import Snapshots._</p><p>scala&gt; snap(a, b, c, d, e, f)
 res3: org.scalactic.SnapshotSeq = a was 1, b was 2, c was 3, d was 4, e was null, f was null

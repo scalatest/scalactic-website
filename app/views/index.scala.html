@@ -60,7 +60,7 @@ import Explicitly._
 <pre class="scala">
 import NormMethods._
 
-<span class="reserved">implicit</span> <span class="reserved">val</span> strNormalization = lowerCased
+<span class="reserved">implicit</span> <span class="reserved">val</span> strNormalization: <span class="type">Normalization</span>[<span class="type">String</span>] = lowerCased
 
 <span class="quotedString">"WHISPER"</span>.norm                                <span class="lineComment">// "whisper"</span>
 <span class="quotedString">"WHISPER"</span>.norm === <span class="quotedString">"whisper"</span>                  <span class="lineComment">// true</span>
@@ -73,7 +73,7 @@ import NormMethods._
 </p>
 
 <pre class="scala">
-<span class="reserved">implicit</span> <span class="reserved">val</span> strEquality =
+<span class="reserved">implicit</span> <span class="reserved">val</span> strEquality: <span class="type">Equality</span>[<span class="type">String</span>] =
   decided by defaultEquality[<span class="type">String</span>] afterBeing lowerCased
 
 <span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>                           <span class="lineComment">// true</span>
@@ -98,7 +98,7 @@ import Tolerance._
 <pre class="scala">
 import TolerantNumerics._
 
-<span class="reserved">implicit</span> <span class="reserved">val</span> dblEquality = tolerantDoubleEquality(<span class="literal">0.01</span>)
+<span class="reserved">implicit</span> <span class="reserved">val</span> dblEquality: <span class="type">Equality</span>[<span class="type">Double</span>] = tolerantDoubleEquality(<span class="literal">0.01</span>)
 
 <span class="literal">2.00001</span> === <span class="literal">2.0</span>                               <span class="lineComment">// true</span>
 </pre>
@@ -108,12 +108,13 @@ import TolerantNumerics._
 </p>
 
 <pre class="scala">
+import org.scalactic._
 import TypeCheckedTripleEquals._
 
 <span class="type">Some</span>(<span class="quotedString">"hi"</span>) === <span class="quotedString">"hi"</span>
 error: types Some[String] and String do not adhere to the type constraint
 selected for the === and !== operators; the missing implicit parameter is
-of type org.scalactic.Constraint[Some[String],String]
+of type org.scalactic.CanEqual[Some[String],String]
           Some("hi") === "hi"
                      ^
 </pre>
@@ -195,6 +196,8 @@ that give descriptive error messages extracted via a macro. Here are some exampl
 </p>
 
 <pre class="scala">
+import Requirements._
+
 <span class="reserved">val</span> a = <span class="literal">-1</span>
 
 require(a &gt;= <span class="literal">0</span>)
@@ -206,7 +209,7 @@ requireState(a &gt;= <span class="literal">0</span>)
 <span class="reserved">val</span> b: <span class="type">String</span> = <span class="reserved">null</span>
 
 requireNonNull(a, b)
-<span class="lineComment">// throws NullPointerException: b was null</span>
+<span class="lineComment">// throws NullArgumentException: b was null</span>
 </pre>
 
 <p>
@@ -216,6 +219,8 @@ the values of variables:
 </p>
 
 <pre class="scala">
+import Snapshots._
+
 <span class="reserved">val</span> a = <span class="literal">1</span>
 <span class="reserved">val</span> b = <span class="literal">'2'</span>
 <span class="reserved">val</span> c = <span class="literal">"3"</span>

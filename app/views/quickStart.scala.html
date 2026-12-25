@@ -31,13 +31,12 @@ First start Scala @{majorMinorScalaVersion}, including <a href="@{latestJar}">th
 
 <pre class="scala">
 $ scala -cp scalactic_@{majorMinorScalaVersion}-@{latestVersion}.jar
-Welcome to Scala version @{baseScalaVersion} (...).
-Type in expressions to have them evaluated.
-Type :help for more information.
+Welcome to Scala @{baseScalaVersion} (...).
+Type in expressions for evaluation. Or try :help.
 </pre>
 
 <p>
-Copy and paste this code into the interpreter:
+Copy and paste these lines into the interpreter, one at a time:
 </p>
 
 <pre class="stHighlighted">
@@ -46,8 +45,7 @@ import TypeCheckedTripleEquals._
 Some(1) === 2
 Some(1) === Some(2)
 1 === 1L
-import ConversionCheckedTripleEquals._
-1 === 1L
+1 === (1L: AnyVal)
 List(1, 2, 3) === Vector(1, 2, 3)
 import TraversableEqualityConstraints._
 List(1, 2, 3) === Vector(1, 2, 3)
@@ -62,10 +60,8 @@ the left- and right-hand types to be a subtype and/or supertype of each other:
 
 <pre class="scala">
 scala&gt; import org.scalactic._
-import org.scalactic._
 
 scala&gt; import TypeCheckedTripleEquals._
-import TypeCheckedTripleEquals._
 </pre>
 
 <p>
@@ -75,11 +71,14 @@ a subtype/supertype relationship, you'll get a compiler error:
 
 <pre class="scala">
 scala&gt; Some(1) === 2
-&lt;console&gt;:14: error: types Some[Int] and Int do not adhere to the type
-    constraint selected for the === and !== operators; the missing implicit
-    parameter is of type org.scalactic.Constraint[Some[Int],Int]
-              Some(1) === 2
-                      ^
+-- [E172] Type Error: ---------------------------------------------------------
+1 |Some(1) === 2
+  |             ^
+  |types Some[Int] and Int do not adhere to the type constraint selected for
+  |the === and !== operators; the missing implicit parameter is of type
+  |org.scalactic.CanEqual[Some[Int],Int].
+  |...
+1 error found
 </pre>
 
 <p>
@@ -89,7 +88,7 @@ itself, the code compiles (and at runtime yields false):
 
 <pre class="scala">
 scala&gt; Some(1) === Some(2)
-res1: Boolean = false
+val res0: Boolean = false
 </pre>
 
 <p>
@@ -99,47 +98,43 @@ generate a compiler error, even though if this were allowed to compile, it would
 
 <pre class="scala">
 scala&gt; 1 === 1L
-&lt;console&gt;:14: error: types Int and Long do not adhere to the type constraint
-    selected for the === and !== operators; the missing implicit parameter is of
-    type org.scalactic.Constraint[Int,Long]
-              1 === 1L
-                ^
+-- [E172] Type Error: ---------------------------------------------------------
+1 |1 === 1L
+  |        ^
+  |types Int and Long do not adhere to the type constraint selected for the
+  |=== and !== operators; the missing implicit parameter is of type
+  |org.scalactic.CanEqual[Int,Long].
+  |...
+1 error found
 </pre>
 
 <p>
-The previous expression would yield <code>true</code> if allowed to compile because the <code>Int</code> would be implicitly
-widened to <code>Long</code> via an implicit conversion in <code>scala.Predef</code>. Importing the members of
-<code>ConversionCheckedTripleEquals</code> will give you a <code>===</code> operator that requires that either the left- and right-hand
-types to be a subtype or supertype of each other, or an implicit conversion exists in one direction or the other:
+The previous expression would yield <code>true</code> if allowed to compile because in Scala an <code>Int</code> and a <code>Long</code>
+that have the same value are equal. To compare them anyway, you can use a type ascription (a colon and a type) to give one side a type that is
+a supertype of both. <code>AnyVal</code> is a supertype of both <code>Int</code> and <code>Long</code>, so now the expression compiles and
+yields <code>true</code>:
 </p>
 
 <pre class="scala">
-scala&gt; import ConversionCheckedTripleEquals._
-import ConversionCheckedTripleEquals._
-</pre>
-
-<p>
-Now the same expression compiles and yields <code>true</code>:
-</p>
-
-<pre class="scala">
-scala&gt; 1 === 1L
-res3: Boolean = true
+scala&gt; 1 === (1L: AnyVal)
+val res1: Boolean = true
 </pre>
 
 <p>
 The following expression does <em>not</em> compile, however, because <code>List[Int]</code> and <code>Vector[Int]</code> are not a subtype or
-supertype of each other, and no implicit conversion exists between them:
+supertype of each other:
 </p>
 
 <pre class="scala">
 scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
-&lt;console&gt;:17: error: types List[Int] and scala.collection.immutable.Vector[Int]
-    do not adhere to the type constraint selected for the === and !== operators;
-    the missing implicit parameter is of type org.scalactic.Constraint[
-    List[Int], scala.collection.immutable.Vector[Int]]
-              List(1, 2, 3) === Vector(1, 2, 3)
-                            ^
+-- [E172] Type Error: ---------------------------------------------------------
+1 |List(1, 2, 3) === Vector(1, 2, 3)
+  |                                 ^
+  |types List[Int] and Vector[Int] do not adhere to the type constraint
+  |selected for the === and !== operators; the missing implicit parameter is
+  |of type org.scalactic.CanEqual[List[Int],Vector[Int]].
+  |...
+1 error found
 </pre>
 
 <p>
@@ -150,10 +145,9 @@ other subtype of <code>GenSeqs</code>:
 
 <pre class="scala">
 scala&gt; import TraversableEqualityConstraints._
-import TraversableEqualityConstraints._
 
 scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
-res5: Boolean = true
+val res2: Boolean = true
 </pre>
 
 <p>
@@ -163,18 +157,19 @@ an attempt to compare a <code>Seq</code> with a <code>Set</code> for equality wo
 
 <pre class="scala">
 scala&gt; List(1, 2, 3) === Set(1, 2, 3)
-&lt;console&gt;:20: error: types List[Int] and scala.collection.immutable.Set[Int]
-    do not adhere to the type constraint selected for the === and !== operators;
-    the missing implicit parameter is of type org.scalactic.Constraint[
-    List[Int], scala.collection.immutable.Set[Int]]
-              List(1, 2, 3) === Set(1, 2, 3)
-                            ^
+-- [E172] Type Error: ---------------------------------------------------------
+1 |List(1, 2, 3) === Set(1, 2, 3)
+  |                              ^
+  |types List[Int] and Set[Int] do not adhere to the type constraint selected
+  |for the === and !== operators; the missing implicit parameter is of type
+  |org.scalactic.CanEqual[List[Int],Set[Int]].
+  |...
+1 error found
 </pre>
 
 <p>
 In short, Scalactic's type-checking <code>===</code> operator provides you with a tunable type check for equality comparisons. For more
-information, see the documentation for <a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a>,
-<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals", "3.0.9")'><code>ConversionCheckedTripleEquals</code></a>, and
+information, see the documentation for <a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a> and
 <a href='@scaladocsPageUrl("org.scalactic.TraversableEqualityConstraints")'><code>TraversableEqualityConstraints</code></a>.
 </p>
 
