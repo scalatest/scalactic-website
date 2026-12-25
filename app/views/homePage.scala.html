@@ -14,20 +14,16 @@
  * limitations under the License.
  *@
 
-@import controllers.Application._ 
+@import controllers.Application.latestVersion
 
 @(pagename: String)(body: => Html)
 
-@topImage = {
-
-      <div class="homePageMessage">
-        <img src="@routes.Assets.at("/public", "images/scalacticHeading.gif")" width="700"
-             height="200" alt="Scalactic: Simply Productive"/>
-      </div>
-<p style="align: center">
-<span style="font-size: 150%">Latest Release - <a href="http://www.scalatest.org/release_notes/@latestVersion">Scalactic @latestVersion</a>!</span>
-</p>
+@main(pagename) {
+  <p class="slogan">Simply productive</p>
+  <h1 class="lead">
+    Scalactic is a small library of utilities related to quality and functional programming
+    that can help you keep code clear and correct.
+  </h1>
+  <p class="release">Latest release: <a href="https://www.scalatest.org/release_notes/@latestVersion">Scalactic @latestVersion</a></p>
+  @body
 }
-
-@main(pagename, topImage){@body}
-

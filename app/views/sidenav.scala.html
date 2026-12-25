@@ -17,16 +17,12 @@
 @(pagename: String)
 
 @genlink(title: String, url: String) = {
-  @if(pagename == title) {
-    <span><em>@title</em></span>
-  } else {
-    <a href="@url">@title</a>
-  }
-<br />
-<br />
+  <li>@if(pagename == title) {<a href="@url" aria-current="page">@title</a>} else {<a href="@url">@title</a>}</li>
 }
 
-<strong>Scalactic User Guide</strong><br /><br />
+<nav class="side" id="side" aria-label="Scalactic User Guide">
+<h2>Scalactic User Guide</h2>
+<ul>
 @genlink("Custom equality", routes.UserGuide.customEquality().url)
 @genlink("Default equality", routes.UserGuide.defaultEquality().url)
 @genlink("Constrained equality", routes.UserGuide.constrainedEquality().url)
@@ -37,3 +33,5 @@
 @genlink("Requirements", routes.UserGuide.requirements().url)
 @genlink("Snapshots", routes.UserGuide.snapshots().url)
 @genlink("TimesOnInt", routes.UserGuide.timesOnInt().url)
+</ul>
+</nav>

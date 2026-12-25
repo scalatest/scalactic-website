@@ -24,12 +24,10 @@
 
 @nonHomePage("Install") {
 
-<div style="text-align: left">
-
 <h1>Installing Scalactic</h1>
 
 <p>
-<strong>Scalactic @{latestVersion}</strong> (the latest release for Scala 2.10.0+, 2.11.0+, 2.12.0+ 2.13.0+, and 3.0.0+)
+<strong>Scalactic @{latestVersion}</strong> (the latest release for Scala 2.10.0+, 2.11.0+, 2.12.0+ 2.13.0+, and 3.1.0+)
 
 <ul>
 <li><a href="https://www.scalatest.org/release_notes/@{latestVersion}">Combined Scalactic/ScalaTest @{latestVersion} Release Notes</a></li>
@@ -38,14 +36,10 @@
 </ul>
 
 <p>
-The <a href="https://oss.sonatype.org/content/groups/public/org/scalactic/scalactic_@{majorMinorScalaVersion}/@{latestVersion}/">Scalactic @{latestVersion} artifacts</a> are available via the Sonatype OSS Maven repository and mirrored on Maven central.
+The <a href="https://repo1.maven.org/maven2/org/scalactic/scalactic_@{majorMinorScalaVersion}/@{latestVersion}/">Scalactic @{latestVersion} artifacts</a> are available from Maven Central.
 </p>
 
-<hr /> <!-- ############################################### -->
-
-<p>
-<em>To include Scalactic @{latestVersion} in your <a href="https://www.scala-sbt.org"><strong>sbt</strong></a> project:</em>
-</p>
+<h2>To include Scalactic @{latestVersion} in your <a href="https://www.scala-sbt.org">sbt</a> project</h2>
 
 <p>
 1. Add these lines to your build file:
@@ -82,11 +76,7 @@ addSbtPlugin(<span class="stQuotedString">"com.artima.supersafe"</span> % <span 
 You are off and running! As a next step, visit the <a href="/user_guide">Getting Started</a> section of the user guide.
 </p>
 
-<hr /> <!-- ############################################### -->
-
-<p>
-<em>To include Scalactic @{latestVersion} in your <strong>Maven</strong> project</em>:
-</p>
+<h2>To include Scalactic @{latestVersion} in your Maven project</h2>
 
 <p>
 1. Add the following dependencies to your <code>pom.xml</code>:
@@ -142,19 +132,15 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 <hr /> <!-- ############################################### -->
 
 <p>
-If you don't have it already, you'll also need Scala. You can use any 2.10, 2.11, or 2.12 release, which you can get from here:
+If you don't have it already, you'll also need Scala. You can use any 2.10, 2.11, 2.12, or 2.13 release, or 3.1 or later, which you can get from here:
 </p>
 
 <ul>
-<li><a href="https://www.scala-lang.org/downloads">Download the latest Scala release</a></li>
+<li><a href="https://www.scala-lang.org/download/">Download the latest Scala release</a></li>
 </ul>
 
-<hr style="height:5px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-<strong>Older Releases of ScalaTest and Scalactic</strong>
+<h2>Older Releases of ScalaTest and Scalactic</h2>
 
 <p>For information on older releases, please visit the <a href="/older_releases">Older Releases</a> page.</p>
-
-</div>
 
 }

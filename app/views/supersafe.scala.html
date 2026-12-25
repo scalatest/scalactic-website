@@ -19,12 +19,11 @@
 @import controllers.Application.supersafeScalaVersion
 
 @nonHomePage("SuperSafe") {
-<div style="text-align: left">
 
 <h1>Scalactic support in SuperSafe Community Edition</h1>
 
 <p>
-<a href="http://www.artima.com/supersafe_user_guide.html">Artima SuperSafe</a> is a commercial Scala compiler plugin with a free Community Edition
+<a href="https://www.artima.com/supersafe_user_guide.html">Artima SuperSafe</a> is a commercial Scala compiler plugin with a free Community Edition
 that checks Scalactic <a href='@scaladocsPageUrl("org.scalactic.TripleEquals")'><code>TripleEquals</code></a> (<code>===</code> and <code>!==</code>) expressions for correctness.
 Using SuperSafe Community Edition together with Scalactic can save you time and ensure certain
 errors do not exist in your code. (See the
@@ -120,5 +119,4 @@ If you are using Maven as your build tool, you can install the community edition
 Note: You need to use the exact Scala version in the artifactId, because compiler plugin depends on compiler API that's not binary compatible between Scala minor releases.
 </p>
 
-</div>
 }

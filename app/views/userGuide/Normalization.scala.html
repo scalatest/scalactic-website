@@ -18,7 +18,6 @@
 @import controllers.Application.scaladocsPageUrl
 
 @userGuidePage("Normalization") {
-<div style="text-align: left">
 
 <h1>Normalization</h1>
 
@@ -55,7 +54,7 @@ Given this definition you could use it with the <a href="@routes.UserGuide.expli
 <p>
 Note that to use a <code>Normalization</code> with the <code>Explicitly</code> DSL, you'll need to be using either
 <a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a> or
-<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals")'><code>ConversionCheckedTripleEquals</code></a>.
+<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals", "3.0.9")'><code>ConversionCheckedTripleEquals</code></a>.
 If you're just using plain-old <a href='@scaladocsPageUrl("org.scalactic.TripleEquals")'><code>TripleEquals</code></a>,
 you'll need a <a href='@scaladocsPageUrl("org.scalactic.Uniformity")'><code>Uniformity</code></a> (described below), a <code>Normalization</code> subtrait.
 </p>
@@ -74,7 +73,7 @@ you can access the behavior by invoking <code>.norm</code> on <code>Double</code
 d.norm // returns 2.0
 </pre>
 
-<h1>Uniformity</h1>
+<h2>Uniformity</h2>
 
 <p>
 An important subtype of <code>Normalization</code> is <a href='@scaladocsPageUrl("org.scalactic.Uniformity")'><code>Uniformity</code></a>, which
@@ -127,7 +126,7 @@ As mentioned previously, by creating a <code>Uniformity</code> rather than just 
 it can be used more generally. For example, <code>Uniformity</code>s allow you to the <code>Explicitly</code> DSL with
 <a href='@scaladocsPageUrl("org.scalactic.TripleEquals")'><code>TripleEquals</code></a>, whereas <code>Normalization</code>s require
 <a href='@scaladocsPageUrl("org.scalactic.TypeCheckedTripleEquals")'><code>TypeCheckedTripleEquals</code></a> or
-<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals")'><code>ConversionCheckedTripleEquals</code></a>.
+<a href='@scaladocsPageUrl("org.scalactic.ConversionCheckedTripleEquals", "3.0.9")'><code>ConversionCheckedTripleEquals</code></a>.
 <code>Uniformity</code>s also enable you to use the <code>Explicitly</code> DSL with ScalaTest's <code>should</code> <code>===</code>, <code>equal</code>,
 and <code>contain</code> matcher syntax, whereas a plain <code>Normalization</code> can only be used with <code>should</code> <code>===</code>, and only
 under either <code>TypeCheckedTripleEquals</code> or <code>ConversionCheckedTripleEquals</code>.
@@ -137,5 +136,4 @@ under either <code>TypeCheckedTripleEquals</code> or <code>ConversionCheckedTrip
 Next, learn about <a href="@routes.UserGuide.explicitly().url">The Explicitly DSL</a>.
 </p>
 
-</div>
 }

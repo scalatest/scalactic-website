@@ -14,62 +14,59 @@
  * limitations under the License.
  *@
 
-@(pagename: String, topImage: Html, containerStyle: String ="Container")(body: => Html)
+@(pagename: String, layout: String = "", side: Html = Html(""))(body: => Html)
 
 @import helpers.CalendarHelper.currentYear
 
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta http-equiv="content-type" content="text/html;charset=utf-8" />
-  <title>Scalactic</title>
-  <link rel="Stylesheet" href="@routes.Assets.at("/public", "stylesheets/main.css")"
-        type="text/css" media="screen"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@if(pagename == "Home") {Scalactic} else {@if(pagename.contains("Scalactic")) {@pagename} else {@pagename - Scalactic}}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="@routes.Assets.at("/public", "stylesheets/site.css")">
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-19BZD1XMRV"></script>
-  <script defer src='@routes.Assets.at("/public", "javascripts/gtag.js")'></script>
-
+  <script defer src="@routes.Assets.at("/public", "javascripts/gtag.js")"></script>
 </head>
 <body>
-  <div class="@containerStyle">
-<!-- Top of scalactic.org 660 x 60 [async] -->
-    <script id="adsArtimaScript" type="text/javascript" src="https://www.artima.com/assets/javascripts/3cbad67e7fa9539151489fd25cf64fdd-ads.js?product=Scalactic"></script>
-    <div id="Header">
+  <a class="skip" href="#main">Skip to content</a>
 
-      @topnav(pagename)
+  <header class="site-header">
+    <a class="brand" href="/">
+      <picture>
+        <source srcset="@routes.Assets.at("/public", "images/wordmark-dark.png")" media="(prefers-color-scheme: dark)">
+        <img src="@routes.Assets.at("/public", "images/wordmark.png")" width="148" height="23" alt="Scalactic">
+      </picture>
+    </a>
+    @topnav(pagename)
+  </header>
 
-    </div> <!-- Header --> 
+  <div class="ad">
+    <!-- Top of scalactic.org 660 x 60 [async] -->
+    <script id="adsArtimaScript" src="https://www.artima.com/assets/javascripts/3cbad67e7fa9539151489fd25cf64fdd-ads.js?product=Scalactic"></script>
+  </div>
 
-    <div id="body">
-
-      @topImage
-
+  <div class="page @layout">
+    <main id="main">
       @body
+    </main>
+    @side
+  </div>
 
-    </div> <!-- body -->
-    <div style="font-size: 66%; margin-top: 60px">
-      <p>
-        Scalactic is brought to you by Bill Venners, with
-        contributions from several other folks. It is sponsored by
-        Artima, Inc.<br /> ScalaTest is free, open-source software
-        released under the <a
-        href="http://www.apache.org/licenses/LICENSE-2.0.html">Apache
-        2.0 license</a>.
-      </p>
-
-      <p>
-        Copyright &copy; 2009-@currentYear() Artima, Inc. All Rights Reserved.
-      </p>
-
-      <p>
-        <a href="http://www.artima.com" class="no_link_hover">
-          <img src="@routes.Assets.at("/public", "images/artima100Black.png")"
-               style="margin-top: 2px" width="100" height="38" alt="artima"/>
-        </a>
-      </p>
-    </div> <!-- style="..." -->
-  </div> <!-- Container -->
+  <footer class="site-footer">
+    <p>
+      Scalactic is brought to you by Bill Venners, with contributions from several other folks.
+      It is sponsored by Artima, Inc.
+      Scalactic is free, open-source software released under the
+      <a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache 2.0 license</a>.
+    </p>
+    <p>
+      Copyright &copy; 2009-@currentYear() Artima, Inc. All Rights Reserved.
+    </p>
+    <a href="https://www.artima.com"><img src="@routes.Assets.at("/public", "images/artima100Black.png")" width="100" height="38" alt="artima"></a>
+  </footer>
 </body>
 </html>

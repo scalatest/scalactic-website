@@ -19,119 +19,117 @@
 
 @homePage("Home") {
 
-  <div style="text-align: left">
-
-    <p>
+<p>
       The Scalactic library is focused on constructs related to quality that are useful in both production
-      code and tests. Although <a href="http://scalatest.org">ScalaTest</a> is tightly integrated with Scalactic, you can use Scalactic
+      code and tests. Although <a href="https://www.scalatest.org">ScalaTest</a> is tightly integrated with Scalactic, you can use Scalactic
       with any Scala project and any test framework. The Scalactic library has no dependencies other than Scala itself.
-    </p>
+</p>
 
-    <h1>The <code>===</code> and <code>!==</code> operators</h1>
+<h2>The <code>===</code> and <code>!==</code> operators</h2>
 
-    <p>
+<p>
       Scalactic provides a powerful <code>===</code> operator (and its complement, <code>!==</code>) that allows you to
-    </p>
+</p>
 
-    <ul>
-    <li>Customize equality for a type outside its class</li>
-    <li>Get compiler errors for suspicious equality comparisons</li>
-    <li>Compare numeric values for equality with a tolerance</li>
-    <li>Normalize values before comparing them for equality</li>
-    </ul>
+<ul>
+<li>Customize equality for a type outside its class</li>
+<li>Get compiler errors for suspicious equality comparisons</li>
+<li>Compare numeric values for equality with a tolerance</li>
+<li>Normalize values before comparing them for equality</li>
+</ul>
 
-    <p>
+<p>
     For example, you can compare strings for equality after being normalized by forcing them to lowercase by customizing
     <a href='@scaladocsPageUrl("org.scalactic.Equality")'><code>Equality</code></a> explicitly, like this:
-    </p>
+</p>
 
-    <pre class="scala">
-    import org.scalactic._
-    import TripleEquals._
-    import StringNormalizations._
-    import Explicitly._
+<pre class="scala">
+import org.scalactic._
+import TripleEquals._
+import StringNormalizations._
+import Explicitly._
 
-    (<span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>) (after being lowerCased) <span class="lineComment">// true</span>
-    </pre>
+(<span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>) (after being lowerCased) <span class="lineComment">// true</span>
+</pre>
 
-    <p>
+<p>
     You can also define implicit <a href='@scaladocsPageUrl("org.scalactic.Normalization")'><code>Normalization</code></a> strategies for types and access
     them by invoking <code>norm</code> methods:
-    </p>
+</p>
 
-    <pre class="scala">
-    import NormMethods._
+<pre class="scala">
+import NormMethods._
 
-    <span class="reserved">implicit</span> <span class="reserved">val</span> strNormalization = lowerCased
+<span class="reserved">implicit</span> <span class="reserved">val</span> strNormalization = lowerCased
 
-    <span class="quotedString">"WHISPER"</span>.norm                                <span class="lineComment">// "whisper"</span>
-    <span class="quotedString">"WHISPER"</span>.norm === <span class="quotedString">"whisper"</span>                  <span class="lineComment">// true</span>
-    </pre>
+<span class="quotedString">"WHISPER"</span>.norm                                <span class="lineComment">// "whisper"</span>
+<span class="quotedString">"WHISPER"</span>.norm === <span class="quotedString">"whisper"</span>                  <span class="lineComment">// true</span>
+</pre>
 
-    <p>
-    The &ldquo;<code>after being lowerCased</code>&rdquo; syntax shown previously is provided by Scalactic'
+<p>
+    The &ldquo;<code>after being lowerCased</code>&rdquo; syntax shown previously is provided by Scalactic's
     <a href='@scaladocsPageUrl("org.scalactic.Explicitly")'><code>Explicitly</code></a> DSL, which allows you to specify <code>Equality</code>
     explicitly. You can also define custom <code>Equality</code>s implicitly:
-    </p>
+</p>
 
-    <pre class="scala">
-    <span class="reserved">implicit</span> <span class="reserved">val</span> strEquality =
-      decided by defaultEquality[<span class="type">String</span>] afterBeing lowerCased
+<pre class="scala">
+<span class="reserved">implicit</span> <span class="reserved">val</span> strEquality =
+  decided by defaultEquality[<span class="type">String</span>] afterBeing lowerCased
 
-    <span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>                           <span class="lineComment">// true</span>
-    <span class="quotedString">"normalized"</span> === <span class="quotedString">"NORMALIZED"</span>                 <span class="lineComment">// true</span>
-    </pre>
+<span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>                           <span class="lineComment">// true</span>
+<span class="quotedString">"normalized"</span> === <span class="quotedString">"NORMALIZED"</span>                 <span class="lineComment">// true</span>
+</pre>
 
-    <p>
+<p>
     You can compare numeric values for equality with a <a href='@scaladocsPageUrl("org.scalactic.Tolerance")'><code>Tolerance</code></a>, like this:
-    </p>
+</p>
 
-    <pre class="scala">
-    import Tolerance._
+<pre class="scala">
+import Tolerance._
 
-    <span class="literal">2.00001</span> === <span class="literal">2.0</span> +- <span class="literal">0.01</span>                       <span class="lineComment">// true</span>
-    </pre>
+<span class="literal">2.00001</span> === <span class="literal">2.0</span> +- <span class="literal">0.01</span>                       <span class="lineComment">// true</span>
+</pre>
 
-    <p>
-    Or you could use <a href='@scaladocsPageUrl("org.scalactic.TolerantNumerics")'><code>TolerantNumerics</code></a> define an implicit <code>Equality[Double]</code> that
+<p>
+    Or you could use <a href='@scaladocsPageUrl("org.scalactic.TolerantNumerics")'><code>TolerantNumerics</code></a> to define an implicit <code>Equality[Double]</code> that
     compares <code>Double</code>s with a tolerance:
-    </p>
+</p>
 
-    <pre class="scala">
-    import TolerantNumerics._
+<pre class="scala">
+import TolerantNumerics._
 
-    <span class="reserved">implicit</span> <span class="reserved">val</span> dblEquality = tolerantDoubleEquality(<span class="literal">0.01</span>)
+<span class="reserved">implicit</span> <span class="reserved">val</span> dblEquality = tolerantDoubleEquality(<span class="literal">0.01</span>)
 
-    <span class="literal">2.00001</span> === <span class="literal">2.0</span>                               <span class="lineComment">// true</span>
-    </pre>
+<span class="literal">2.00001</span> === <span class="literal">2.0</span>                               <span class="lineComment">// true</span>
+</pre>
 
-    <p>
+<p>
     A compiler error for an equality comparison that would always yield false looks like:
-    </p>
+</p>
 
-    <pre class="scala">
-    import TypeCheckedTripleEquals._
+<pre class="scala">
+import TypeCheckedTripleEquals._
 
-    <span class="type">Some</span>(<span class="quotedString">"hi"</span>) === <span class="quotedString">"hi"</span>
-    error: types Some[String] and String do not adhere to the type constraint
-    selected for the === and !== operators; the missing implicit parameter is
-    of type org.scalactic.Constraint[Some[String],String]
-              Some("hi") === "hi"
-                         ^
-    </pre>
+<span class="type">Some</span>(<span class="quotedString">"hi"</span>) === <span class="quotedString">"hi"</span>
+error: types Some[String] and String do not adhere to the type constraint
+selected for the === and !== operators; the missing implicit parameter is
+of type org.scalactic.Constraint[Some[String],String]
+          Some("hi") === "hi"
+                     ^
+</pre>
 
-    <h1><code>Or</code> and <code>Every</code></h1>
+    <h2><code>Or</code> and <code>Every</code></h2>
 
-    <p>
+<p>
       Scalactic provides an &ldquo;<code>Either</code> with attitude&rdquo; named <a href='@scaladocsPageUrl("org.scalactic.Or")'><code>Or</code></a>, designed for
       functional error handling. <code>Or</code> gives you
       more convenient chaining of <code>map</code> and <code>flatMap</code> calls (and <code>for</code> expressions) than <code>Either</code> and, when, combined
       with <a href='@scaladocsPageUrl("org.scalactic.Every")'><code>Every</code></a>, enables you to accumulate errors. <code>Every</code> is an ordered
       collection of one or more elements. An <code>Or</code> is either <a href='@scaladocsPageUrl("org.scalactic.Good")'><code>Good</code></a> or
       <a href='@scaladocsPageUrl("org.scalactic.Bad")'><code>Bad</code></a>. An <code>Every</code> is either
-      <a href='@scaladocsPageUrl("org.scalactic.One")'<code>One</code></a> or <a href='@scaladocsPageUrl("org.scalactic.Many")'><code>Many</code></a>. Here's an
+      <a href='@scaladocsPageUrl("org.scalactic.One")'><code>One</code></a> or <a href='@scaladocsPageUrl("org.scalactic.Many")'><code>Many</code></a>. Here's an
       example of accumulating errors with <code>Or</code> and <code>Every</code>:
-    </p>
+</p>
 
 <pre class="scala">
 import org.scalactic._
@@ -188,12 +186,12 @@ parsePerson(<span class="quotedString">&quot;Bridget Jones&quot;</span>, <span c
 <a href='@scaladocsPageUrl("org.scalactic.Or")'>documentation for <code>Or</code></a> for more information.
 </p>
 
-    <h1><code>Requirements</code> and <code>Snapshots</code></h1>
+    <h2><code>Requirements</code> and <code>Snapshots</code></h2>
 
 <p>
 Scalactic includes a <a href='@scaladocsPageUrl("org.scalactic.Requirements")'><code>Requirements</code></a> trait that offers
 <code>require</code>, <code>requireState</code>, and <code>requireNonNull</code> methods for checking pre-conditions
-that give descriptive error messages extracted via a macro. Here are some examples:</p>
+that give descriptive error messages extracted via a macro. Here are some examples:
 </p>
 
 <pre class="scala">
@@ -225,7 +223,7 @@ the values of variables:
 snap(a, b, c) <span class="lineComment">// Result: a was 1, b was '2', c was "3"</span>
 </pre>
 
-    <h1>And more (but not much more)...</h1>
+    <h2>And more (but not much more)...</h2>
 
 <p>
 Scalactic also includes a <a href='@scaladocsPageUrl("org.scalactic.TimesOnInt")'><code>TimesOnInt</code></a> trait that allows you to perform
