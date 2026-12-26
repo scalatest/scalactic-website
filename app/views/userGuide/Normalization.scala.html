@@ -34,8 +34,8 @@ you might write:
 <span class="stReserved">import</span> org.scalactic._
 
 <span class="stReserved">val</span> truncated =
-  <span class="stReserved">new</span> Normalization[Double] {
-    <span class="stReserved">def</span> normalized(d: Double) = d.floor
+  <span class="stReserved">new</span> <span class="stType">Normalization</span>[<span class="stType">Double</span>] {
+    <span class="stReserved">def</span> normalized(d: <span class="stType">Double</span>) = d.floor
   }
 </pre>
 
@@ -48,7 +48,7 @@ Given this definition you could use it with the <a href="@routes.UserGuide.expli
 <span class="stReserved">import</span> matchers.should.Matchers._
 <span class="stReserved">import</span> TypeCheckedTripleEquals._
 
-(2.1 should === (2.0)) (after being truncated)
+(<span class="stLiteral">2.1</span> should === (<span class="stLiteral">2.0</span>)) (after being truncated)
 </pre>
 
 <p>
@@ -65,11 +65,11 @@ you can access the behavior by invoking <code>.norm</code> on <code>Double</code
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleNormalization: Normalization[Double] = truncated
+<span class="stReserved">implicit</span> <span class="stReserved">val</span> doubleNormalization: <span class="stType">Normalization</span>[<span class="stType">Double</span>] = truncated
 <span class="stReserved">import</span> NormMethods._
 
-<span class="stReserved">val</span> d = 2.1
-d.norm // returns 2.0
+<span class="stReserved">val</span> d = <span class="stLiteral">2.1</span>
+d.norm <span class="stLineComment">// returns 2.0</span>
 </pre>
 
 <h2>Uniformity</h2>

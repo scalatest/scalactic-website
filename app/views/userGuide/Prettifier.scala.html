@@ -33,7 +33,7 @@ For example, the <code>toString</code> implementation on <code>String</code> pri
 </p>
 
 <pre class="stExamples">
-scala&gt; "1".toString
+scala&gt; <span class="stQuotedString">"1"</span>.toString
 res0: String = 1
 </pre>
 
@@ -53,10 +53,10 @@ the error message. The default <code>Prettifier</code> will place double quotes 
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; Prettifier.default("1")
+scala&gt; <span class="stType">Prettifier</span>.default(<span class="stQuotedString">"1"</span>)
 res1: String = "1"
 </pre>
 
@@ -75,13 +75,13 @@ If you wish to prettify an object in production code, for example, to issue a pr
 </p>
 
 <pre class="stExamples">
-scala&gt; import PrettyMethods._
+scala&gt; <span class="stReserved">import</span> PrettyMethods._
 import PrettyMethods._
 
-scala&gt; 1.pretty
+scala&gt; <span class="stLiteral">1</span>.pretty
 res2: String = 1
 
-scala&gt; "1".pretty
+scala&gt; <span class="stQuotedString">"1"</span>.pretty
 res3: String = "1"
 </pre>
 

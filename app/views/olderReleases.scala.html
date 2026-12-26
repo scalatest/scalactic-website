@@ -81,11 +81,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-  &lt;artifactId&gt;scalactic_2.12&lt;/artifactId&gt;
-  &lt;version&gt;3.0.4&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.12&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;3.0.4&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -94,29 +94,29 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
 </p>
 
 <pre class="stHighlighted">
-&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;artima&lt;/id&gt;
-        &lt;name&gt;Artima Maven Repository&lt;/name&gt;
-        &lt;url&gt;http://repo.artima.com/releases&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            &lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_2.12.3&lt;/artifactId&gt;
-                &lt;version&gt;@{latestSuperSafeVersion}&lt;/version&gt;
-            &lt;/compilerPlugin&gt;
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">repositories</span>&gt;
+    &lt;<span class="stReserved">repository</span>&gt;
+        &lt;<span class="stReserved">id</span>&gt;artima&lt;/<span class="stReserved">id</span>&gt;
+        &lt;<span class="stReserved">name</span>&gt;Artima Maven Repository&lt;/<span class="stReserved">name</span>&gt;
+        &lt;<span class="stReserved">url</span>&gt;http://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
+    &lt;/<span class="stReserved">repository</span>&gt;
+&lt;/<span class="stReserved">repositories</span>&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            &lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_2.12.3&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
@@ -190,11 +190,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-  &lt;artifactId&gt;scalactic_2.12&lt;/artifactId&gt;
-  &lt;version&gt;3.0.3&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.12&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;3.0.3&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -203,29 +203,29 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
 </p>
 
 <pre class="stHighlighted">
-&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;artima&lt;/id&gt;
-        &lt;name&gt;Artima Maven Repository&lt;/name&gt;
-        &lt;url&gt;http://repo.artima.com/releases&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            &lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_2.12.3&lt;/artifactId&gt;
-                &lt;version&gt;@{latestSuperSafeVersion}&lt;/version&gt;
-            &lt;/compilerPlugin&gt;
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">repositories</span>&gt;
+    &lt;<span class="stReserved">repository</span>&gt;
+        &lt;<span class="stReserved">id</span>&gt;artima&lt;/<span class="stReserved">id</span>&gt;
+        &lt;<span class="stReserved">name</span>&gt;Artima Maven Repository&lt;/<span class="stReserved">name</span>&gt;
+        &lt;<span class="stReserved">url</span>&gt;http://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
+    &lt;/<span class="stReserved">repository</span>&gt;
+&lt;/<span class="stReserved">repositories</span>&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            &lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_2.12.3&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
@@ -299,11 +299,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-  &lt;artifactId&gt;scalactic_2.12&lt;/artifactId&gt;
-  &lt;version&gt;3.0.2&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.12&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;3.0.2&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -312,29 +312,29 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
 </p>
 
 <pre class="stHighlighted">
-&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;artima&lt;/id&gt;
-        &lt;name&gt;Artima Maven Repository&lt;/name&gt;
-        &lt;url&gt;http://repo.artima.com/releases&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            &lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_2.12.3&lt;/artifactId&gt;
-                &lt;version&gt;@{latestSuperSafeVersion}&lt;/version&gt;
-            &lt;/compilerPlugin&gt;
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">repositories</span>&gt;
+    &lt;<span class="stReserved">repository</span>&gt;
+        &lt;<span class="stReserved">id</span>&gt;artima&lt;/<span class="stReserved">id</span>&gt;
+        &lt;<span class="stReserved">name</span>&gt;Artima Maven Repository&lt;/<span class="stReserved">name</span>&gt;
+        &lt;<span class="stReserved">url</span>&gt;http://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
+    &lt;/<span class="stReserved">repository</span>&gt;
+&lt;/<span class="stReserved">repositories</span>&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            &lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_2.12.3&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
@@ -408,11 +408,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-  &lt;artifactId&gt;scalactic_2.12&lt;/artifactId&gt;
-  &lt;version&gt;3.0.1&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.12&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;3.0.1&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -421,29 +421,29 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
 </p>
 
 <pre class="stHighlighted">
-&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;artima&lt;/id&gt;
-        &lt;name&gt;Artima Maven Repository&lt;/name&gt;
-        &lt;url&gt;http://repo.artima.com/releases&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            &lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_2.12.3&lt;/artifactId&gt;
-                &lt;version&gt;@{latestSuperSafeVersion}&lt;/version&gt;
-            &lt;/compilerPlugin&gt;
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">repositories</span>&gt;
+    &lt;<span class="stReserved">repository</span>&gt;
+        &lt;<span class="stReserved">id</span>&gt;artima&lt;/<span class="stReserved">id</span>&gt;
+        &lt;<span class="stReserved">name</span>&gt;Artima Maven Repository&lt;/<span class="stReserved">name</span>&gt;
+        &lt;<span class="stReserved">url</span>&gt;http://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
+    &lt;/<span class="stReserved">repository</span>&gt;
+&lt;/<span class="stReserved">repositories</span>&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            &lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_2.12.3&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
@@ -517,11 +517,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-  &lt;artifactId&gt;scalactic_2.11&lt;/artifactId&gt;
-  &lt;version&gt;2.2.6&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.11&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;2.2.6&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -530,29 +530,29 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
 </p>
 
 <pre class="stHighlighted">
-&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;artima&lt;/id&gt;
-        &lt;name&gt;Artima Maven Repository&lt;/name&gt;
-        &lt;url&gt;http://repo.artima.com/releases&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            &lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_2.11.7&lt;/artifactId&gt;
-                &lt;version&gt;1.1.0-RC6&lt;/version&gt;
-            &lt;/compilerPlugin&gt;
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">repositories</span>&gt;
+    &lt;<span class="stReserved">repository</span>&gt;
+        &lt;<span class="stReserved">id</span>&gt;artima&lt;/<span class="stReserved">id</span>&gt;
+        &lt;<span class="stReserved">name</span>&gt;Artima Maven Repository&lt;/<span class="stReserved">name</span>&gt;
+        &lt;<span class="stReserved">url</span>&gt;http://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
+    &lt;/<span class="stReserved">repository</span>&gt;
+&lt;/<span class="stReserved">repositories</span>&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            &lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_2.11.7&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;1.1.0-RC6&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
@@ -604,11 +604,11 @@ than ScalaTest, you'll need to add it explicitly to your class path. Here is the
 <p>Here's the code for your Maven POM (for Scala 2.11.0+):</p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-&lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-&lt;artifactId&gt;scalactic_2.11&lt;/artifactId&gt;
-&lt;version&gt;2.2.4&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+&lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+&lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.11&lt;/<span class="stReserved">artifactId</span>&gt;
+&lt;<span class="stReserved">version</span>&gt;2.2.4&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -616,7 +616,7 @@ And for sbt, version 0.10 or higher  (for Scala 2.11.0+):
 </p>
 
 <pre class="stGrayback">
-    libraryDependencies += "org.scalactic" % "scalactic_2.11" % "2.2.4"
+    libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic_2.11"</span> % <span class="stQuotedString">"2.2.4"</span>
 </pre>
 
 <p>
@@ -676,11 +676,11 @@ than ScalaTest, you'll need to add it explicitly to your class path. Here is the
 <p>Here's the code for your Maven POM (for Scala 2.11.0+):</p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-&lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-&lt;artifactId&gt;scalactic_2.11&lt;/artifactId&gt;
-&lt;version&gt;2.2.2&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+&lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+&lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.11&lt;/<span class="stReserved">artifactId</span>&gt;
+&lt;<span class="stReserved">version</span>&gt;2.2.2&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -688,7 +688,7 @@ And for sbt, version 0.10 or higher  (for Scala 2.11.0+):
 </p>
 
 <pre class="stGrayback">
-    libraryDependencies += "org.scalactic" % "scalactic_2.11" % "2.2.2"
+    libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic_2.11"</span> % <span class="stQuotedString">"2.2.2"</span>
 </pre>
 
 <p>
@@ -748,11 +748,11 @@ than ScalaTest, you'll need to add it explicitly to your class path. Here is the
 <p>Here's the code for your Maven POM (for Scala 2.11.0+):</p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-&lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-&lt;artifactId&gt;scalactic_2.11&lt;/artifactId&gt;
-&lt;version&gt;2.2.1&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+&lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+&lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.11&lt;/<span class="stReserved">artifactId</span>&gt;
+&lt;<span class="stReserved">version</span>&gt;2.2.1&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -760,7 +760,7 @@ And for sbt, version 0.10 or higher  (for Scala 2.11.0+):
 </p>
 
 <pre class="stGrayback">
-    libraryDependencies += "org.scalactic" % "scalactic_2.11" % "2.2.1"
+    libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic_2.11"</span> % <span class="stQuotedString">"2.2.1"</span>
 </pre>
 
 <p>
@@ -820,11 +820,11 @@ than ScalaTest, you'll need to add it explicitly to your class path. Here is the
 <p>Here's the code for your Maven POM (for Scala 2.11.0+):</p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-&lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-&lt;artifactId&gt;scalactic_2.11&lt;/artifactId&gt;
-&lt;version&gt;2.2.0&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+&lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+&lt;<span class="stReserved">artifactId</span>&gt;scalactic_2.11&lt;/<span class="stReserved">artifactId</span>&gt;
+&lt;<span class="stReserved">version</span>&gt;2.2.0&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
@@ -832,7 +832,7 @@ And for sbt, version 0.10 or higher  (for Scala 2.11.0+):
 </p>
 
 <pre class="stGrayback">
-    libraryDependencies += "org.scalactic" % "scalactic_2.11" % "2.2.0"
+    libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic_2.11"</span> % <span class="stQuotedString">"2.2.0"</span>
 </pre>
 
 <p>

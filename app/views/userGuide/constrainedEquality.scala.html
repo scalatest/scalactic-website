@@ -28,16 +28,16 @@ type for equality with any other type:
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import TripleEquals._
+scala&gt; <span class="stReserved">import</span> TripleEquals._
 import TripleEquals._
 
-scala&gt; Some(1) === 2
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stLiteral">2</span>
 res0: Boolean = false
 
-scala&gt; 1 === 1L
+scala&gt; <span class="stLiteral">1</span> === <span class="stLiteral">1L</span>
 res1: Boolean = true
 </pre>
 
@@ -48,18 +48,18 @@ both <code>TripleEquals</code> and <code>TypeCheckedTripleEquals</code> imported
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import TypeCheckedTripleEquals._
+scala&gt; <span class="stReserved">import</span> TypeCheckedTripleEquals._
 import TypeCheckedTripleEquals._
 
-scala&gt; Some(1) === 2
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stLiteral">2</span>
 &lt;console&gt;:17: error: types Some[Int] and Int do not adhere to the type constraint selected for the === and !== operators;
     the missing implicit parameter is of type org.scalactic.CanEqual[Some[Int],Int]
               Some(1) === 2
 
-scala&gt; 1 === 1L
+scala&gt; <span class="stLiteral">1</span> === <span class="stLiteral">1L</span>
 &lt;console&gt;:17: error: types Int and Long do not adhere to the type constraint selected for the === and !== operators;
     the missing implicit parameter is of type org.scalactic.CanEqual[Int,Long]
               1 === 1L
@@ -73,10 +73,10 @@ ascription. In this case, you can case either side to <code>AnyVal</code>, a sup
 </p>
 
 <pre class="stExamples">
-scala&gt; 1 === (1L: AnyVal)
+scala&gt; <span class="stLiteral">1</span> === (<span class="stLiteral">1L</span>: <span class="stType">AnyVal</span>)
 res7: Boolean = true
 
-scala&gt; 1L === (1: AnyVal)
+scala&gt; <span class="stLiteral">1L</span> === (<span class="stLiteral">1</span>: <span class="stType">AnyVal</span>)
 res8: Boolean = true
 </pre>
 
@@ -93,7 +93,7 @@ if they contain equal elements in the same order:
 </p>
 
 <pre class="stExamples">
-scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 &lt;console&gt;:14: error: types List[Int] and scala.collection.immutable.Vector[Int] do not adhere to the type constraint
     selected for the === and !== operators; the missing implicit parameter is of type
     org.scalactic.CanEqual[List[Int],scala.collection.immutable.Vector[Int]]
@@ -108,13 +108,13 @@ the respective element types:
 </p>
 
 <pre class="stExamples">
-scala&gt; import TraversableEqualityConstraints._
+scala&gt; <span class="stReserved">import</span> TraversableEqualityConstraints._
 import TraversableEqualityConstraints._
 
-scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 res1: Boolean = true
 
-scala&gt; List(1, 2, 3) === Vector("1", "2", "3")
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stQuotedString">"1"</span>, <span class="stQuotedString">"2"</span>, <span class="stQuotedString">"3"</span>)
 &lt;console&gt;:17: error: types List[Int] and scala.collection.immutable.Vector[String] do not adhere to the type constraint
     selected for the === and !== operators; the missing implicit parameter is of type 
     org.scalactic.CanEqual[List[Int],scala.collection.immutable.Vector[String]]

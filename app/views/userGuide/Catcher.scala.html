@@ -46,9 +46,9 @@ Here's an example:
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">val</span> InternalServerError =
-  Catcher { <span class="stReserved">case</span> e: DBAccessException =&gt;
-    e.getMessage == "500:Internal Server Error"
+<span class="stReserved">val</span> <span class="stType">InternalServerError</span> =
+  <span class="stType">Catcher</span> { <span class="stReserved">case</span> e: <span class="stType">DBAccessException</span> =&gt;
+    e.getMessage == <span class="stQuotedString">"500:Internal Server Error"</span>
   }
 </pre>
 
@@ -57,10 +57,10 @@ Using this <code>Catcher</code> in a ScalaTest <code>withFixture</code> method w
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">override</span> <span class="stReserved">def</span> withFixture(test: NoArgTest) = {
+<span class="stReserved">override</span> <span class="stReserved">def</span> withFixture(test: <span class="stType">NoArgTest</span>) = {
   <span class="stReserved">super</span>.withFixture(test) <span class="stReserved">match</span> {
-    <span class="stReserved">case</span> Failed(InternalServerError(ex)) =&gt;
-      Canceled("Canceled because likely a flicker caused by intermittently flaky DB", ex)
+    <span class="stReserved">case</span> <span class="stType">Failed</span>(<span class="stType">InternalServerError</span>(ex)) =&gt;
+      <span class="stType">Canceled</span>(<span class="stQuotedString">"Canceled because likely a flicker caused by intermittently flaky DB"</span>, ex)
     <span class="stReserved">case</span> other =&gt; other
   }
 }

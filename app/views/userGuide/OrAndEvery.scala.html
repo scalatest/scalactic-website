@@ -48,7 +48,7 @@ To illustrate, imagine you want to create instances this <code>Person</code> cla
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">case</span> <span class="stReserved">class</span> Person(name: String, age: Int)
+<span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">Person</span>(name: <span class="stType">String</span>, age: <span class="stType">Int</span>)
 </pre>
 
 <p>
@@ -58,9 +58,9 @@ trimmed string wrapped in a <code>Some</code>:
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseName(input: String): Option[String] = {
+<span class="stReserved">def</span> parseName(input: <span class="stType">String</span>): <span class="stType">Option</span>[<span class="stType">String</span>] = {
   <span class="stReserved">val</span> trimmed = input.trim
-  <span class="stReserved">if</span> (!trimmed.isEmpty) Some(trimmed) <span class="stReserved">else</span> None
+  <span class="stReserved">if</span> (!trimmed.isEmpty) <span class="stType">Some</span>(trimmed) <span class="stReserved">else</span> <span class="stType">None</span>
 }
 </pre>
 
@@ -71,13 +71,13 @@ it is a negative integer, else the string converted to an integer wrapped in a <
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseAge(input: String): Option[Int] = {
+<span class="stReserved">def</span> parseAge(input: <span class="stType">String</span>): <span class="stType">Option</span>[<span class="stType">Int</span>] = {
   <span class="stReserved">try</span> {
     <span class="stReserved">val</span> age = input.trim.toInt
-    <span class="stReserved">if</span> (age &gt;= 0) Some(age) <span class="stReserved">else</span> None
+    <span class="stReserved">if</span> (age &gt;= <span class="stLiteral">0</span>) <span class="stType">Some</span>(age) <span class="stReserved">else</span> <span class="stType">None</span>
   }
   <span class="stReserved">catch</span> {
-    <span class="stReserved">case</span> _: NumberFormatException =&gt; None
+    <span class="stReserved">case</span> _: <span class="stType">NumberFormatException</span> =&gt; <span class="stType">None</span>
   }
 }
 </pre>
@@ -89,11 +89,11 @@ strings and returns either a <code>Person</code>, wrapped in a <code>Some</code>
 </p>
 
 <pre class="stHighlighted">
-  <span class="stReserved">def</span> parsePerson(inputName: String, inputAge: String): Option[Person] =
+  <span class="stReserved">def</span> parsePerson(inputName: <span class="stType">String</span>, inputAge: <span class="stType">String</span>): <span class="stType">Option</span>[<span class="stType">Person</span>] =
   <span class="stReserved">for</span> {
     name &lt;- parseName(inputName)
     age &lt;- parseAge(inputAge)
-  } <span class="stReserved">yield</span> Person(name, age)
+  } <span class="stReserved">yield</span> <span class="stType">Person</span>(name, age)
 </pre>
 
 <p>
@@ -101,17 +101,17 @@ Here are some examples of invoking <code>parsePerson</code>:
 </p>
 
 <pre class="stHighlighted">
-parsePerson("Bridget Jones", "29")
-// Result: Some(Person(Bridget Jones,29))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"29"</span>)
+<span class="stLineComment">// Result: Some(Person(Bridget Jones,29))</span>
 
-parsePerson("Bridget Jones", "")
-// Result: None
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: None</span>
 
-parsePerson("Bridget Jones", "-29")
-// Result: None
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"-29"</span>)
+<span class="stLineComment">// Result: None</span>
 
-parsePerson("", "")
-// Result: None
+parsePerson(<span class="stQuotedString">""</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: None</span>
 </pre>
 
 <p>
@@ -123,9 +123,9 @@ message. Here's the new <code>parseName</code> function, which returns an <code>
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseName(input: String): Either[String, String] = {
+<span class="stReserved">def</span> parseName(input: <span class="stType">String</span>): <span class="stType">Either</span>[<span class="stType">String</span>, <span class="stType">String</span>] = {
   <span class="stReserved">val</span> trimmed = input.trim
-  <span class="stReserved">if</span> (!trimmed.isEmpty) Right(trimmed) <span class="stReserved">else</span> Left(s&quot;&quot;&quot;&quot;${input}&quot; is not a valid name&quot;&quot;&quot;)
+  <span class="stReserved">if</span> (!trimmed.isEmpty) <span class="stType">Right</span>(trimmed) <span class="stReserved">else</span> <span class="stType">Left</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}&quot; is not a valid name&quot;&quot;&quot;</span>)
 }
 </pre>
 
@@ -134,13 +134,13 @@ And here's the new <code>parseAge</code> function, which returns an <code>Either
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseAge(input: String): Either[String, Int] = {
+<span class="stReserved">def</span> parseAge(input: <span class="stType">String</span>): <span class="stType">Either</span>[<span class="stType">String</span>, <span class="stType">Int</span>] = {
   <span class="stReserved">try</span> {
     <span class="stReserved">val</span> age = input.trim.toInt
-    <span class="stReserved">if</span> (age &gt;= 0) Right(age) <span class="stReserved">else</span> Left(s&quot;&quot;&quot;&quot;${age}&quot; is not a valid age&quot;&quot;&quot;)
+    <span class="stReserved">if</span> (age &gt;= <span class="stLiteral">0</span>) <span class="stType">Right</span>(age) <span class="stReserved">else</span> <span class="stType">Left</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${age}&quot; is not a valid age&quot;&quot;&quot;</span>)
   }
-  catch {
-    <span class="stReserved">case</span> _: NumberFormatException =&gt; Left(s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;)
+  <span class="stReserved">catch</span> {
+    <span class="stReserved">case</span> _: <span class="stType">NumberFormatException</span> =&gt; <span class="stType">Left</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;</span>)
   }
 }
 </pre>
@@ -150,11 +150,11 @@ The new <code>parsePerson</code> method will return an <code>Either[String, Pers
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parsePerson(inputName: String, inputAge: String): Either[String, Person] =
+<span class="stReserved">def</span> parsePerson(inputName: <span class="stType">String</span>, inputAge: <span class="stType">String</span>): <span class="stType">Either</span>[<span class="stType">String</span>, <span class="stType">Person</span>] =
   <span class="stReserved">for</span> {
     name &lt;- parseName(inputName).right
     age &lt;- parseAge(inputAge).right
-  } <span class="stReserved">yield</span> Person(name, age)
+  } <span class="stReserved">yield</span> <span class="stType">Person</span>(name, age)
 </pre>
 
 <p>
@@ -168,17 +168,17 @@ in a <code>Left</code>. Here are some examples:
 </p>
 
 <pre class="stHighlighted">
-parsePerson("Bridget Jones", "29")
-// Result: Right(Person(Bridget Jones,29))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"29"</span>)
+<span class="stLineComment">// Result: Right(Person(Bridget Jones,29))</span>
 
-parsePerson("Bridget Jones", "")
-// Result: Left("" is not a valid integer)
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Left("" is not a valid integer)</span>
 
-parsePerson("Bridget Jones", "-29")
-// Result: Left("-29" is not a valid age)
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"-29"</span>)
+<span class="stLineComment">// Result: Left("-29" is not a valid age)</span>
 
-parsePerson("", "")
-// Result: Left("" is not a valid name)
+parsePerson(<span class="stQuotedString">""</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Left("" is not a valid name)</span>
 </pre>
 
 <h2>An <code>Either</code> with &ldquo;attitude&rdquo;</h2>
@@ -192,7 +192,7 @@ The reason is that <code>Or</code> is designed to be written using infix notatio
 </p>
 
 <pre class="stHighlighted">
-Or[Int, ErrorMessage]
+<span class="stType">Or</span>[<span class="stType">Int</span>, <span class="stType">ErrorMessage</span>]
 </pre>
 
 <p>
@@ -200,7 +200,7 @@ You can write:
 </p>
 
 <pre class="stHighlighted">
-Int Or ErrorMessage
+<span class="stType">Int</span> <span class="stType">Or</span> <span class="stType">ErrorMessage</span>
 </pre>
 
 <p>
@@ -212,9 +212,9 @@ package object:
 <pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalactic._
 
-<span class="stReserved">def</span> parseName(input: String): String Or ErrorMessage = {
+<span class="stReserved">def</span> parseName(input: <span class="stType">String</span>): <span class="stType">String</span> <span class="stType">Or</span> <span class="stType">ErrorMessage</span> = {
   <span class="stReserved">val</span> trimmed = input.trim
-  <span class="stReserved">if</span> (!trimmed.isEmpty) Good(trimmed) <span class="stReserved">else</span> Bad(s&quot;&quot;&quot;&quot;${input}" is not a valid name&quot;&quot;&quot;)
+  <span class="stReserved">if</span> (!trimmed.isEmpty) <span class="stType">Good</span>(trimmed) <span class="stReserved">else</span> <span class="stType">Bad</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}" is not a valid name&quot;&quot;&quot;</span>)
 }
 </pre>
 
@@ -233,13 +233,13 @@ Here's how the <code>parseAge</code> method might be written:
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseAge(input: String): Int Or ErrorMessage = {
+<span class="stReserved">def</span> parseAge(input: <span class="stType">String</span>): <span class="stType">Int</span> <span class="stType">Or</span> <span class="stType">ErrorMessage</span> = {
   <span class="stReserved">try</span> {
     <span class="stReserved">val</span> age = input.trim.toInt
-    <span class="stReserved">if</span> (age &gt;= 0) Good(age) <span class="stReserved">else</span> Bad(s&quot;&quot;&quot;&quot;${age}" is not a valid age&quot;&quot;&quot;)
+    <span class="stReserved">if</span> (age &gt;= <span class="stLiteral">0</span>) <span class="stType">Good</span>(age) <span class="stReserved">else</span> <span class="stType">Bad</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${age}" is not a valid age&quot;&quot;&quot;</span>)
   }
   <span class="stReserved">catch</span> {
-    <span class="stReserved">case</span> _: NumberFormatException =&gt; Bad(s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;)
+    <span class="stReserved">case</span> _: <span class="stType">NumberFormatException</span> =&gt; <span class="stType">Bad</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;</span>)
   }
 }
 </pre>
@@ -249,11 +249,11 @@ Given these implementations, here's how you'd write the <code>parsePerson</code>
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parsePerson(inputName: String, inputAge: String): Person Or ErrorMessage =
+<span class="stReserved">def</span> parsePerson(inputName: <span class="stType">String</span>, inputAge: <span class="stType">String</span>): <span class="stType">Person</span> <span class="stType">Or</span> <span class="stType">ErrorMessage</span> =
   <span class="stReserved">for</span> {
     name &lt;- parseName(inputName)
     age &lt;- parseAge(inputAge)
-  } <span class="stReserved">yield</span> Person(name, age)
+  } <span class="stReserved">yield</span> <span class="stType">Person</span>(name, age)
 </pre>
 
 <p>
@@ -264,17 +264,17 @@ short circuiting at the first sign of a <code>Bad</code>. Here are a few invocat
 </p>
 
 <pre class="stHighlighted">
-parsePerson("Bridget Jones", "29")
-// Result: Good(Person(Bridget Jones,29))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"29"</span>)
+<span class="stLineComment">// Result: Good(Person(Bridget Jones,29))</span>
 
-parsePerson("Bridget Jones", "")
-// Result: Bad("" is not a valid integer)
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Bad("" is not a valid integer)</span>
 
-parsePerson("Bridget Jones", "-29")
-// Result: Bad("-29" is not a valid age)
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"-29"</span>)
+<span class="stLineComment">// Result: Bad("-29" is not a valid age)</span>
 
-parsePerson("", "")
-// Result: Bad("" is not a valid name)
+parsePerson(<span class="stQuotedString">""</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Bad("" is not a valid name)</span>
 </pre>
 
 <a name="accumulatingErrors"></a>
@@ -301,9 +301,9 @@ as the <code>Bad</code> type. Here's how you'd change the <code>parseName</code>
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseName(input: String): String Or One[ErrorMessage] = {
+<span class="stReserved">def</span> parseName(input: <span class="stType">String</span>): <span class="stType">String</span> <span class="stType">Or</span> <span class="stType">One</span>[<span class="stType">ErrorMessage</span>] = {
   <span class="stReserved">val</span> trimmed = input.trim
-  <span class="stReserved">if</span> (!trimmed.isEmpty) Good(trimmed) <span class="stReserved">else</span> Bad(One(s&quot;&quot;&quot;&quot;${input}&quot; is not a valid name&quot;&quot;&quot;))
+  <span class="stReserved">if</span> (!trimmed.isEmpty) <span class="stType">Good</span>(trimmed) <span class="stReserved">else</span> <span class="stType">Bad</span>(<span class="stType">One</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}&quot; is not a valid name&quot;&quot;&quot;</span>))
 }
 </pre>
 
@@ -314,13 +314,13 @@ Because <code>parseName</code> will either return a valid name <code>String</cod
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> parseAge(input: String): Int Or One[ErrorMessage] = {
+<span class="stReserved">def</span> parseAge(input: <span class="stType">String</span>): <span class="stType">Int</span> <span class="stType">Or</span> <span class="stType">One</span>[<span class="stType">ErrorMessage</span>] = {
   <span class="stReserved">try</span> {
     <span class="stReserved">val</span> age = input.trim.toInt
-    <span class="stReserved">if</span> (age &gt;= 0) Good(age) <span class="stReserved">else</span> Bad(One(s&quot;&quot;&quot;&quot;${age}&quot; is not a valid age&quot;&quot;&quot;))
+    <span class="stReserved">if</span> (age &gt;= <span class="stLiteral">0</span>) <span class="stType">Good</span>(age) <span class="stReserved">else</span> <span class="stType">Bad</span>(<span class="stType">One</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${age}&quot; is not a valid age&quot;&quot;&quot;</span>))
   }
   <span class="stReserved">catch</span> {
-    <span class="stReserved">case</span> _: NumberFormatException =&gt; Bad(One(s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;))
+    <span class="stReserved">case</span> _: <span class="stType">NumberFormatException</span> =&gt; <span class="stType">Bad</span>(<span class="stType">One</span>(<span class="stQuotedString">s&quot;&quot;&quot;&quot;${input}" is not a valid integer&quot;&quot;&quot;</span>))
   }
 }
 </pre>
@@ -335,10 +335,10 @@ will do the trick:
 <pre class="stHighlighted">
 <span class="stReserved">import</span> Accumulation._
 
-<span class="stReserved">def</span> parsePerson(inputName: String, inputAge: String): Person Or Every[ErrorMessage] = {
+<span class="stReserved">def</span> parsePerson(inputName: <span class="stType">String</span>, inputAge: <span class="stType">String</span>): <span class="stType">Person</span> <span class="stType">Or</span> <span class="stType">Every</span>[<span class="stType">ErrorMessage</span>] = {
   <span class="stReserved">val</span> name = parseName(inputName)
   <span class="stReserved">val</span> age = parseAge(inputAge)
-  withGood(name, age) { Person(_, _) }
+  withGood(name, age) { <span class="stType">Person</span>(_, _) }
 }
 </pre>
 
@@ -362,17 +362,17 @@ this accumulating version of <code>parsePerson</code>:
 </p>
 
 <pre class="stHighlighted">
-parsePerson("Bridget Jones", "29")
-// Result: Good(Person(Bridget Jones,29))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"29"</span>)
+<span class="stLineComment">// Result: Good(Person(Bridget Jones,29))</span>
 
-parsePerson("Bridget Jones", "")
-// Result: Bad(One("" is not a valid integer))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Bad(One("" is not a valid integer))</span>
 
-parsePerson("Bridget Jones", "-29")
-// Result: Bad(One("-29" is not a valid age))
+parsePerson(<span class="stQuotedString">"Bridget Jones"</span>, <span class="stQuotedString">"-29"</span>)
+<span class="stLineComment">// Result: Bad(One("-29" is not a valid age))</span>
 
-parsePerson("", "")
-// Result: Bad(Many("" is not a valid name, "" is not a valid integer))
+parsePerson(<span class="stQuotedString">""</span>, <span class="stQuotedString">""</span>)
+<span class="stLineComment">// Result: Bad(Many("" is not a valid name, "" is not a valid integer))</span>
 </pre>
 
 <p>
@@ -388,9 +388,9 @@ using a <code>Many</code> factory method. Here are some examples:
 </p>
 
 <pre class="stHighlighted">
-One(1)
-Many(1, 3)
-Many(1, 2, 3)
+<span class="stType">One</span>(<span class="stLiteral">1</span>)
+<span class="stType">Many</span>(<span class="stLiteral">1</span>, <span class="stLiteral">3</span>)
+<span class="stType">Many</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 </pre>
 
 <p>
@@ -398,9 +398,9 @@ You can also construct an <code>Every</code> by passing one or more elements to 
 </p>
 
 <pre class="stHighlighted">
-Every(1)
-Every(1, 2)
-Every(1, 2, 3)
+<span class="stType">Every</span>(<span class="stLiteral">1</span>)
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>)
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 </pre>
 
 <p>
@@ -410,7 +410,7 @@ you'll get an empty <code>Seq</code>:
 </p>
 
 <pre class="stExamples">
-scala&gt; List(1).tail
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>).tail
 res6: List[Int] = List()
 </pre>
 
@@ -421,11 +421,11 @@ method. Here are some examples:
 </p>
 
 <pre class="stHighlighted">
-Many(1, 2, 3).map(_ + 1)                  // Result: Many(2, 3, 4)
-One(1).map(_ + 1)                         // Result: One(2)
-Every(1, 2, 3).containsSlice(Every(2, 3)) // Result: true
-Every(1, 2, 3).containsSlice(Every(3, 4)) // Result: false
-Every(-1, -2, 3, 4, 5).minBy(_.abs)       // Result: -1
+<span class="stType">Many</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>).map(_ + <span class="stLiteral">1</span>)                  <span class="stLineComment">// Result: Many(2, 3, 4)</span>
+<span class="stType">One</span>(<span class="stLiteral">1</span>).map(_ + <span class="stLiteral">1</span>)                         <span class="stLineComment">// Result: One(2)</span>
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>).containsSlice(<span class="stType">Every</span>(<span class="stLiteral">2</span>, <span class="stLiteral">3</span>)) <span class="stLineComment">// Result: true</span>
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>).containsSlice(<span class="stType">Every</span>(<span class="stLiteral">3</span>, <span class="stLiteral">4</span>)) <span class="stLineComment">// Result: false</span>
+<span class="stType">Every</span>(-<span class="stLiteral">1</span>, -<span class="stLiteral">2</span>, <span class="stLiteral">3</span>, <span class="stLiteral">4</span>, <span class="stLiteral">5</span>).minBy(_.abs)       <span class="stLineComment">// Result: -1</span>
 </pre>
 
 <p>
@@ -437,8 +437,8 @@ in an empty sequence&mdash;but the result type will be <code>collection.immutabl
 </p>
 
 <pre class="stHighlighted">
-Every(1, 2, 3).filter(_ &lt; 10) // Result: Vector(1, 2, 3)
-Every(1, 2, 3).filter(_ &gt; 10) // Result: Vector()
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>).filter(_ &lt; <span class="stLiteral">10</span>) <span class="stLineComment">// Result: Vector(1, 2, 3)</span>
+<span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>).filter(_ &gt; <span class="stLiteral">10</span>) <span class="stLineComment">// Result: Vector()</span>
 </pre>
 
 
@@ -449,26 +449,26 @@ result type will switch to a <code>collection.immutable.IndexedSeq</code> at tha
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; for (i &lt;- Every(1, 2, 3)) yield i + 1
+scala&gt; <span class="stReserved">for</span> (i &lt;- <span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)) <span class="stReserved">yield</span> i + <span class="stLiteral">1</span>
 res0: org.scalactic.Every[Int] = Many(2, 3, 4)
 
-scala&gt; for (i &lt;- Every(1, 2, 3) if i &lt; 10) yield i + 1
+scala&gt; <span class="stReserved">for</span> (i &lt;- <span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) <span class="stReserved">if</span> i &lt; <span class="stLiteral">10</span>) <span class="stReserved">yield</span> i + <span class="stLiteral">1</span>
 res1: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 3, 4)
 
-scala&gt; for {
-     |   i &lt;- Every(1, 2, 3)
-     |   j &lt;- Every('a', 'b', 'c')
-     | } yield (i, j)
+scala&gt; <span class="stReserved">for</span> {
+     |   i &lt;- <span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+     |   j &lt;- <span class="stType">Every</span>(<span class="stQuotedString">'a'</span>, <span class="stQuotedString">'b'</span>, <span class="stQuotedString">'c'</span>)
+     | } <span class="stReserved">yield</span> (i, j)
 res3: org.scalactic.Every[(Int, Char)] =
         Many((1,a), (1,b), (1,c), (2,a), (2,b), (2,c), (3,a), (3,b), (3,c))
 
-scala&gt; for {
-     |   i &lt;- Every(1, 2, 3) if i &lt; 10
-     |   j &lt;- Every('a', 'b', 'c')
-     | } yield (i, j)
+scala&gt; <span class="stReserved">for</span> {
+     |   i &lt;- <span class="stType">Every</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) <span class="stReserved">if</span> i &lt; <span class="stLiteral">10</span>
+     |   j &lt;- <span class="stType">Every</span>(<span class="stQuotedString">'a'</span>, <span class="stQuotedString">'b'</span>, <span class="stQuotedString">'c'</span>)
+     | } <span class="stReserved">yield</span> (i, j)
 res6: scala.collection.immutable.IndexedSeq[(Int, Char)] =
         Vector((1,a), (1,b), (1,c), (2,a), (2,b), (2,c), (3,a), (3,b), (3,c))
 </pre>
@@ -489,14 +489,14 @@ accumulating <code>Or</code>s, for example, you can <em>combine</em> them into o
 </p>
 
 <pre class="stHighlighted">
-List(parseAge("29"), parseAge("30"), parseAge("31")).combined
-// Result: Good(List(29, 30, 31))
+<span class="stType">List</span>(parseAge(<span class="stQuotedString">"29"</span>), parseAge(<span class="stQuotedString">"30"</span>), parseAge(<span class="stQuotedString">"31"</span>)).combined
+<span class="stLineComment">// Result: Good(List(29, 30, 31))</span>
 
-List(parseAge("29"), parseAge("-30"), parseAge("31")).combined
-// Result: Bad(One("-30" is not a valid age))
+<span class="stType">List</span>(parseAge(<span class="stQuotedString">"29"</span>), parseAge(<span class="stQuotedString">"-30"</span>), parseAge(<span class="stQuotedString">"31"</span>)).combined
+<span class="stLineComment">// Result: Bad(One("-30" is not a valid age))</span>
 
-List(parseAge("29"), parseAge("-30"), parseAge("-31")).combined
-// Result: Bad(Many("-30" is not a valid age, "-31" is not a valid age))
+<span class="stType">List</span>(parseAge(<span class="stQuotedString">"29"</span>), parseAge(<span class="stQuotedString">"-30"</span>), parseAge(<span class="stQuotedString">"-31"</span>)).combined
+<span class="stLineComment">// Result: Bad(Many("-30" is not a valid age, "-31" is not a valid age))</span>
 </pre>
 
 <a name="usingValidatedBy"></a>
@@ -508,14 +508,14 @@ Or if you have a collection of values and a function that transforms that type o
 </p>
 
 <pre class="stHighlighted">
-List("29", "30", "31").validatedBy(parseAge)
-// Result: Good(List(29, 30, 31))
+<span class="stType">List</span>(<span class="stQuotedString">"29"</span>, <span class="stQuotedString">"30"</span>, <span class="stQuotedString">"31"</span>).validatedBy(parseAge)
+<span class="stLineComment">// Result: Good(List(29, 30, 31))</span>
 
-List("29", "-30", "31").validatedBy(parseAge)
-// Result: Bad(One("-30" is not a valid age))
+<span class="stType">List</span>(<span class="stQuotedString">"29"</span>, <span class="stQuotedString">"-30"</span>, <span class="stQuotedString">"31"</span>).validatedBy(parseAge)
+<span class="stLineComment">// Result: Bad(One("-30" is not a valid age))</span>
 
-List("29", "-30", "-31").validatedBy(parseAge)
-// Result: Bad(Many("-30" is not a valid age, "-31" is not a valid age))
+<span class="stType">List</span>(<span class="stQuotedString">"29"</span>, <span class="stQuotedString">"-30"</span>, <span class="stQuotedString">"-31"</span>).validatedBy(parseAge)
+<span class="stLineComment">// Result: Bad(Many("-30" is not a valid age, "-31" is not a valid age))</span>
 </pre>
 
 <a name="usingZip"></a>
@@ -528,14 +528,14 @@ containing every error message. Here are some examples:
 </p>
 
 <pre class="stHighlighted">
-parseName("Dude") zip parseAge("21")
-// Result: Good((Dude,21))
+parseName(<span class="stQuotedString">"Dude"</span>) zip parseAge(<span class="stQuotedString">"21"</span>)
+<span class="stLineComment">// Result: Good((Dude,21))</span>
 
-parseName("Dude") zip parseAge("-21")
-// Result: Bad(One("-21" is not a valid age))
+parseName(<span class="stQuotedString">"Dude"</span>) zip parseAge(<span class="stQuotedString">"-21"</span>)
+<span class="stLineComment">// Result: Bad(One("-21" is not a valid age))</span>
 
-parseName("") zip parseAge("-21")
-// Result: Bad(Many("" is not a valid name, "-21" is not a valid age))
+parseName(<span class="stQuotedString">""</span>) zip parseAge(<span class="stQuotedString">"-21"</span>)
+<span class="stLineComment">// Result: Bad(Many("" is not a valid name, "-21" is not a valid age))</span>
 </pre>
 
 <a name="usingWhen"></a>
@@ -549,11 +549,11 @@ the validation function type would be <code>Int</code> <code>=&gt;</code> <code>
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> isRound(i: Int): Validation[ErrorMessage] =
-    <span class="stReserved">if</span> (i % 10 == 0) Pass <span class="stReserved">else</span> Fail(i + " was not a round number")
+<span class="stReserved">def</span> isRound(i: <span class="stType">Int</span>): <span class="stType">Validation</span>[<span class="stType">ErrorMessage</span>] =
+    <span class="stReserved">if</span> (i % <span class="stLiteral">10</span> == <span class="stLiteral">0</span>) <span class="stType">Pass</span> <span class="stReserved">else</span> <span class="stType">Fail</span>(i + <span class="stQuotedString">" was not a round number"</span>)
 
-<span class="stReserved">def</span> isDivBy3(i: Int): Validation[ErrorMessage] =
-  <span class="stReserved">if</span> (i % 3 == 0) Pass <span class="stReserved">else</span> Fail(i + " was not divisible by 3")
+<span class="stReserved">def</span> isDivBy3(i: <span class="stType">Int</span>): <span class="stType">Validation</span>[<span class="stType">ErrorMessage</span>] =
+  <span class="stReserved">if</span> (i % <span class="stLiteral">3</span> == <span class="stLiteral">0</span>) <span class="stType">Pass</span> <span class="stReserved">else</span> <span class="stType">Fail</span>(i + <span class="stQuotedString">" was not divisible by 3"</span>)
 </pre>
 
 <p>
@@ -562,8 +562,8 @@ no <code>Good</code> value exists to pass to the valiation functions:
 </p>
 
 <pre class="stHighlighted">
-parseAge("-30").when(isRound, isDivBy3)
-// Result: Bad(One("-30" is not a valid age))
+parseAge(<span class="stQuotedString">"-30"</span>).when(isRound, isDivBy3)
+<span class="stLineComment">// Result: Bad(One("-30" is not a valid age))</span>
 </pre>
 
 <p>
@@ -572,8 +572,8 @@ all return <code>Pass</code>), you again get the same <code>Or</code> back, but 
 </p>
 
 <pre class="stHighlighted">
-parseAge("30").when(isRound, isDivBy3)
-// Result: Good(30)
+parseAge(<span class="stQuotedString">"30"</span>).when(isRound, isDivBy3)
+<span class="stLineComment">// Result: Good(30)</span>
 </pre>
 
 <p>
@@ -581,14 +581,14 @@ If one or more of the validation functions fails, however, you'll get a <code>Ba
 </p>
 
 <pre class="stHighlighted">
-parseAge("33").when(isRound, isDivBy3)
-// Result: Bad(One(33 was not a round number))
+parseAge(<span class="stQuotedString">"33"</span>).when(isRound, isDivBy3)
+<span class="stLineComment">// Result: Bad(One(33 was not a round number))</span>
 
-parseAge("20").when(isRound, isDivBy3)
-// Result: Bad(One(20 was not divisible by 3))
+parseAge(<span class="stQuotedString">"20"</span>).when(isRound, isDivBy3)
+<span class="stLineComment">// Result: Bad(One(20 was not divisible by 3))</span>
 
-parseAge("31").when(isRound, isDivBy3)
-// Result: Bad(Many(31 was not a round number, 31 was not divisible by 3))
+parseAge(<span class="stQuotedString">"31"</span>).when(isRound, isDivBy3)
+<span class="stLineComment">// Result: Bad(Many(31 was not a round number, 31 was not divisible by 3))</span>
 </pre>
 
 <p>
@@ -596,20 +596,20 @@ Note that you can use <code>when</code> to accumulate errors in a <code>for</cod
 </p>
 
 <pre class="stHighlighted">
-for (age &lt;- parseAge("-30") when (isRound, isDivBy3)) yield age
-// Result: Bad(One("-30" is not a valid age))
+<span class="stReserved">for</span> (age &lt;- parseAge(<span class="stQuotedString">"-30"</span>) when (isRound, isDivBy3)) <span class="stReserved">yield</span> age
+<span class="stLineComment">// Result: Bad(One("-30" is not a valid age))</span>
 
-for (age &lt;- parseAge("30") when (isRound, isDivBy3)) yield age
-// Result: Good(30)
+<span class="stReserved">for</span> (age &lt;- parseAge(<span class="stQuotedString">"30"</span>) when (isRound, isDivBy3)) <span class="stReserved">yield</span> age
+<span class="stLineComment">// Result: Good(30)</span>
 
-for (age &lt;- parseAge("33") when (isRound, isDivBy3)) yield age
-// Result: Bad(One(33 was not a round number))
+<span class="stReserved">for</span> (age &lt;- parseAge(<span class="stQuotedString">"33"</span>) when (isRound, isDivBy3)) <span class="stReserved">yield</span> age
+<span class="stLineComment">// Result: Bad(One(33 was not a round number))</span>
 
-for (age &lt;- parseAge("20") when (isRound, isDivBy3)) yield age
-// Result: Bad(One(20 was not divisible by 3))
+<span class="stReserved">for</span> (age &lt;- parseAge(<span class="stQuotedString">"20"</span>) when (isRound, isDivBy3)) <span class="stReserved">yield</span> age
+<span class="stLineComment">// Result: Bad(One(20 was not divisible by 3))</span>
 
-for (age &lt;- parseAge("31") when (isRound, isDivBy3)) yield age
-// Result: Bad(Many(31 was not a round number, 31 was not divisible by 3))
+<span class="stReserved">for</span> (age &lt;- parseAge(<span class="stQuotedString">"31"</span>) when (isRound, isDivBy3)) <span class="stReserved">yield</span> age
+<span class="stLineComment">// Result: Bad(Many(31 was not a round number, 31 was not divisible by 3))</span>
 </pre>
 
 <a name="muchAdoAboutNothing"></a>
@@ -622,10 +622,10 @@ a <code>Nothing</code> <code>Or</code> <code>String</code>:
 </p>
 
 <pre class="stExamples">
-scala&gt; Good(3)
+scala&gt; <span class="stType">Good</span>(<span class="stLiteral">3</span>)
 res0: org.scalactic.Good[Int] = Good(3)
 
-scala&gt; Bad("oops")
+scala&gt; <span class="stType">Bad</span>(<span class="stQuotedString">"oops"</span>)
 res1: org.scalactic.Bad[String] = Bad(oops)
 </pre>
 
@@ -635,10 +635,10 @@ Sometimes, however, you may need to specify it. In such situations you can use t
 </p>
 
 <pre class="stExamples">
-scala&gt; Good(3).orBad[String]
+scala&gt; <span class="stType">Good</span>(<span class="stLiteral">3</span>).orBad[<span class="stType">String</span>]
 res2: org.scalactic.Or[Int,String] = Good(3)
 
-scala&gt; Good[Int].orBad("oops")
+scala&gt; <span class="stType">Good</span>[<span class="stType">Int</span>].orBad(<span class="stQuotedString">"oops"</span>)
 res3: org.scalactic.Or[Int,String] = Bad(oops)
 </pre>
 
@@ -647,10 +647,10 @@ If you want to specify both types, because you don't like the inferred type, you
 </p>
 
 <pre class="stExamples">
-scala&gt; Good[AnyVal](3).orBad[String]
+scala&gt; <span class="stType">Good</span>[<span class="stType">AnyVal</span>](<span class="stLiteral">3</span>).orBad[<span class="stType">String</span>]
 res4: org.scalactic.Or[AnyVal,String] = Good(3)
 
-scala&gt; Good[Int].orBad[ErrorMessage]("oops")
+scala&gt; <span class="stType">Good</span>[<span class="stType">Int</span>].orBad[<span class="stType">ErrorMessage</span>](<span class="stQuotedString">"oops"</span>)
 res5: org.scalactic.Or[Int,org.scalactic.ErrorMessage] = Bad(oops)
 </pre>
 
@@ -659,10 +659,10 @@ But you may find the code is clearer if you instead use a type ascription, like 
 </p>
 
 <pre class="stExamples">
-scala&gt; Good(3): AnyVal Or String
+scala&gt; <span class="stType">Good</span>(<span class="stLiteral">3</span>): <span class="stType">AnyVal</span> <span class="stType">Or</span> <span class="stType">String</span>
 res6: org.scalactic.Or[AnyVal,String] = Good(3)
 
-scala&gt; Bad("oops"): Int Or ErrorMessage
+scala&gt; <span class="stType">Bad</span>(<span class="stQuotedString">"oops"</span>): <span class="stType">Int</span> <span class="stType">Or</span> <span class="stType">ErrorMessage</span>
 res7: org.scalactic.Or[Int,org.scalactic.ErrorMessage] = Bad(oops)
 </pre>
 

@@ -25,29 +25,31 @@
 <a href='@scaladocsPageUrl("org.scalactic.SnapshotSeq")'><code>SnapshotSeq</code></a>, whose <code>toString</code> lists the names
 and values of each argument.</p><p>The intended use case of this trait is to help you write debug and log
 messages that give a &quot;snapshot&quot; of program state. Here's an example:</p><p><pre class="stREPL">
-scala&gt; val a = 1
+scala&gt; <span class="stReserved">val</span> a = <span class="stLiteral">1</span>
 a: Int = 1
 
-scala&gt; val b = 2
+scala&gt; <span class="stReserved">val</span> b = <span class="stLiteral">2</span>
 b: Int = 2
 
-scala&gt; val c = 3
+scala&gt; <span class="stReserved">val</span> c = <span class="stLiteral">3</span>
 c: Int = 3
 
-scala&gt; val d = 4
+scala&gt; <span class="stReserved">val</span> d = <span class="stLiteral">4</span>
 d: Int = 4
 
-scala&gt; val e: String = null
+scala&gt; <span class="stReserved">val</span> e: <span class="stType">String</span> = <span class="stReserved">null</span>
 e: String = null
 
-scala&gt; val f: java.util.Date = null
+scala&gt; <span class="stReserved">val</span> f: java.util.<span class="stType">Date</span> = <span class="stReserved">null</span>
 f: java.util.Date = null
 
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import Snapshots._
-import Snapshots._</p><p>scala&gt; snap(a, b, c, d, e, f)
+scala&gt; <span class="stReserved">import</span> Snapshots._
+import Snapshots._
+
+scala&gt; snap(a, b, c, d, e, f)
 res3: org.scalactic.SnapshotSeq = a was 1, b was 2, c was 3, d was 4, e was null, f was null
 </pre></p><p><code>SnapshotSeq</code> offers a <code>lines</code> method that places each variable name/value pair on its own line:</p><p><pre class="stREPL">
 scala&gt; snap(a, b, c, d, e, f).lines
@@ -59,7 +61,7 @@ d was 4
 e was null
 f was null
 </pre></p><p>Or, because a <code>SnapshotSeq</code> is a <code>IndexedSeq[Snapshot]</code>, you can process it just like any other <code>Seq</code>, for example:</p><p><pre class="stREPL">
-scala&gt; snap(a, b, c, d, e, f).mkString(&quot;Wow! &quot;, &quot;, and &quot;, &quot;. That's so awesome!&quot;)
+scala&gt; snap(a, b, c, d, e, f).mkString(<span class="stQuotedString">&quot;Wow! &quot;</span>, <span class="stQuotedString">&quot;, and &quot;</span>, <span class="stQuotedString">&quot;. That's so awesome!&quot;</span>)
 res6: String = Wow! a was 1, and b was 2, and c was 3, and d was 4, and e was null, and f was null. That's so awesome!
 </pre>
 </p>

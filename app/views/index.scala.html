@@ -44,10 +44,10 @@
 </p>
 
 <pre class="scala">
-import org.scalactic._
-import TripleEquals._
-import StringNormalizations._
-import Explicitly._
+<span class="stReserved">import</span> org.scalactic._
+<span class="stReserved">import</span> TripleEquals._
+<span class="stReserved">import</span> StringNormalizations._
+<span class="stReserved">import</span> Explicitly._
 
 (<span class="quotedString">"Hello"</span> === <span class="quotedString">"hello"</span>) (after being lowerCased) <span class="lineComment">// true</span>
 </pre>
@@ -58,7 +58,7 @@ import Explicitly._
 </p>
 
 <pre class="scala">
-import NormMethods._
+<span class="stReserved">import</span> NormMethods._
 
 <span class="reserved">implicit</span> <span class="reserved">val</span> strNormalization: <span class="type">Normalization</span>[<span class="type">String</span>] = lowerCased
 
@@ -85,7 +85,7 @@ import NormMethods._
 </p>
 
 <pre class="scala">
-import Tolerance._
+<span class="stReserved">import</span> Tolerance._
 
 <span class="literal">2.00001</span> === <span class="literal">2.0</span> +- <span class="literal">0.01</span>                       <span class="lineComment">// true</span>
 </pre>
@@ -96,7 +96,7 @@ import Tolerance._
 </p>
 
 <pre class="scala">
-import TolerantNumerics._
+<span class="stReserved">import</span> TolerantNumerics._
 
 <span class="reserved">implicit</span> <span class="reserved">val</span> dblEquality: <span class="type">Equality</span>[<span class="type">Double</span>] = tolerantDoubleEquality(<span class="literal">0.01</span>)
 
@@ -108,14 +108,14 @@ import TolerantNumerics._
 </p>
 
 <pre class="scala">
-import org.scalactic._
-import TypeCheckedTripleEquals._
+<span class="stReserved">import</span> org.scalactic._
+<span class="stReserved">import</span> TypeCheckedTripleEquals._
 
 <span class="type">Some</span>(<span class="quotedString">"hi"</span>) === <span class="quotedString">"hi"</span>
-error: types Some[String] and String do not adhere to the type constraint
-selected for the === and !== operators; the missing implicit parameter is
-of type org.scalactic.CanEqual[Some[String],String]
-          Some("hi") === "hi"
+error: types <span class="stType">Some</span>[<span class="stType">String</span>] and <span class="stType">String</span> <span class="stReserved">do</span> not adhere to the <span class="stReserved">type</span> constraint
+selected <span class="stReserved">for</span> the === and !== operators; the missing <span class="stReserved">implicit</span> parameter is
+of <span class="stReserved">type</span> org.scalactic.<span class="stType">CanEqual</span>[<span class="stType">Some</span>[<span class="stType">String</span>],<span class="stType">String</span>]
+          <span class="stType">Some</span>(<span class="stQuotedString">"hi"</span>) === <span class="stQuotedString">"hi"</span>
                      ^
 </pre>
 
@@ -133,8 +133,8 @@ of type org.scalactic.CanEqual[Some[String],String]
 </p>
 
 <pre class="scala">
-import org.scalactic._
-import Accumulation._
+<span class="stReserved">import</span> org.scalactic._
+<span class="stReserved">import</span> Accumulation._
 
 <span class="reserved">case</span> <span class="reserved">class</span> <span class="type">Person</span>(name: <span class="type">String</span>, age: <span class="type">Int</span>)
 
@@ -196,7 +196,7 @@ that give descriptive error messages extracted via a macro. Here are some exampl
 </p>
 
 <pre class="scala">
-import Requirements._
+<span class="stReserved">import</span> Requirements._
 
 <span class="reserved">val</span> a = <span class="literal">-1</span>
 
@@ -219,7 +219,7 @@ the values of variables:
 </p>
 
 <pre class="scala">
-import Snapshots._
+<span class="stReserved">import</span> Snapshots._
 
 <span class="reserved">val</span> a = <span class="literal">1</span>
 <span class="reserved">val</span> b = <span class="literal">'2'</span>
@@ -236,7 +236,7 @@ side-effecting loops a specified number of times, like this:
 </p>
 
 <pre class="scala">
-import TimesOnInt._
+<span class="stReserved">import</span> TimesOnInt._
 
 <span class="literal">3</span> times println(<span class="quotedString">"hello "</span>) <span class="lineComment">// Output: hello hello hello</span>
 </pre>

@@ -32,28 +32,28 @@ with a list using <code>==</code>.)
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import TripleEquals._
+scala&gt; <span class="stReserved">import</span> TripleEquals._
 import TripleEquals._
 
-scala&gt; Array(1, 2, 3) == Array(1, 2, 3)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) == <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 res0: Boolean = false
 
-scala&gt; Array(1, 2, 3) === Array(1, 2, 3)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 res1: Boolean = true
 
-scala&gt; Array(1, 2, 3) == (List(1, 2, 3): Any)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) == (<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>): <span class="stType">Any</span>)
 res2: Boolean = false
 
-scala&gt; Array(1, 2, 3) === List(1, 2, 3)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 res3: Boolean = true
 
-scala&gt; List(1, 2, 3) == (Array(1, 2, 3): Any)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) == (<span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>): <span class="stType">Any</span>)
 res4: Boolean = false
 
-scala&gt; List(1, 2, 3) === Array(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 res5: Boolean = true
 </pre>
 
@@ -83,10 +83,10 @@ implementation for the <code>Person</code> case class shown in the earlier examp
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">override</span> <span class="stReserved">def</span> equals(other: Any): Boolean =
+<span class="stReserved">override</span> <span class="stReserved">def</span> equals(other: <span class="stType">Any</span>): <span class="stType">Boolean</span> =
   other <span class="stReserved">match</span> {
-    <span class="stReserved">case</span> p: Person =&gt; name = p.name &amp;&amp; age = p.age
-    <span class="stReserved">case</span> _ =&gt; false
+    <span class="stReserved">case</span> p: <span class="stType">Person</span> =&gt; name = p.name &amp;&amp; age = p.age
+    <span class="stReserved">case</span> _ =&gt; <span class="stReserved">false</span>
   }
 </pre>
 
@@ -97,10 +97,10 @@ Here's the <code>areEqual</code> method implementation from the earlier <code>Eq
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> areEqual(a: Person, b: Any): Boolean =
+<span class="stReserved">def</span> areEqual(a: <span class="stType">Person</span>, b: <span class="stType">Any</span>): <span class="stType">Boolean</span> =
   b <span class="stReserved">match</span> {
-    <span class="stReserved">case</span> p: Person =&gt; a.name == p.name &amp;&amp; a.age === p.age +- 0.0002
-    <span class="stReserved">case</span> _ =&gt; false
+    <span class="stReserved">case</span> p: <span class="stType">Person</span> =&gt; a.name == p.name &amp;&amp; a.age === p.age +- <span class="stLiteral">0.0002</span>
+    <span class="stReserved">case</span> _ =&gt; <span class="stReserved">false</span>
   }
 </pre>
 
@@ -125,8 +125,8 @@ method might look:
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">def</span> areEquivalent(a: Person, b: Person): Boolean =
-  a.name == b.name &amp;&amp; a.age === b.age +- 0.0002
+<span class="stReserved">def</span> areEquivalent(a: <span class="stType">Person</span>, b: <span class="stType">Person</span>): <span class="stType">Boolean</span> =
+  a.name == b.name &amp;&amp; a.age === b.age +- <span class="stLiteral">0.0002</span>
 </pre>
 
 <p>

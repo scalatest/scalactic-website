@@ -33,7 +33,7 @@ For example, the <code>TripleEquals</code> trait (and its type-checking sibling,
 </p>
 
 <pre class="stHighlighted">
-result === 10.0 +- 0.5
+result === <span class="stLiteral">10.0</span> +- <span class="stLiteral">0.5</span>
 </pre>
 
 <p>
@@ -41,22 +41,22 @@ Here are some examples in the Scala REPL:
 </p>
 
 <pre class="stREPL">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import TripleEquals._
+scala&gt; <span class="stReserved">import</span> TripleEquals._
 import TripleEquals._
 
-scala&gt; import Tolerance._
+scala&gt; <span class="stReserved">import</span> Tolerance._
 import Tolerance._
 
-scala&gt; val result = 2.000001
+scala&gt; <span class="stReserved">val</span> result = <span class="stLiteral">2.000001</span>
 result: Double = 2.000001
 
-scala&gt; result === 2.0 +- .001
+scala&gt; result === <span class="stLiteral">2.0</span> +- <span class="stLiteral">.001</span>
 res0: Boolean = true
 
-scala&gt; result === 2.0 +- .000000001
+scala&gt; result === <span class="stLiteral">2.0</span> +- <span class="stLiteral">.000000001</span>
 res1: Boolean = false
 </pre>
 

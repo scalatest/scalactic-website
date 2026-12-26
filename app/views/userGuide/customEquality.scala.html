@@ -32,7 +32,7 @@ For example, say you have a case class that includes a <code>Double</code> value
 </p>
 
 <pre class="stExamples">
-scala&gt; case class Person(name: String, age: Double)
+scala&gt; <span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">Person</span>(name: <span class="stType">String</span>, age: <span class="stType">Double</span>)
 defined class Person
 </pre>
 
@@ -43,13 +43,13 @@ expect an age of 29.0, but you're sometimes seeing 29.0001:
 </p>
 
 <pre class="stExamples">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import TripleEquals._
+scala&gt; <span class="stReserved">import</span> TripleEquals._
 import TripleEquals._
 
-scala&gt; Person("Joe", 29.0001) === Person("Joe", 29.0)
+scala&gt; <span class="stType">Person</span>(<span class="stQuotedString">"Joe"</span>, <span class="stLiteral">29.0001</span>) === <span class="stType">Person</span>(<span class="stQuotedString">"Joe"</span>, <span class="stLiteral">29.0</span>)
 res0: Boolean = false
 </pre>
 
@@ -66,15 +66,15 @@ the <code>age</code> <code>Double</code>s with a <a href="Tolerance">tolerance</
 </p>
 
 <pre class="stExamples">
-scala&gt; import Tolerance._
+scala&gt; <span class="stReserved">import</span> Tolerance._
 import Tolerance._
 
-scala&gt; implicit val personEq: Equality[Person] =
-     |   new Equality[Person] {
-     |     def areEqual(a: Person, b: Any): Boolean =
-     |       b match {
-     |         case p: Person =&gt; a.name == p.name &amp;&amp; a.age === p.age +- 0.0002
-     |         case _ =&gt; false
+scala&gt; <span class="stReserved">implicit</span> <span class="stReserved">val</span> personEq: <span class="stType">Equality</span>[<span class="stType">Person</span>] =
+     |   <span class="stReserved">new</span> <span class="stType">Equality</span>[<span class="stType">Person</span>] {
+     |     <span class="stReserved">def</span> areEqual(a: <span class="stType">Person</span>, b: <span class="stType">Any</span>): <span class="stType">Boolean</span> =
+     |       b <span class="stReserved">match</span> {
+     |         <span class="stReserved">case</span> p: <span class="stType">Person</span> =&gt; a.name == p.name &amp;&amp; a.age === p.age +- <span class="stLiteral">0.0002</span>
+     |         <span class="stReserved">case</span> _ =&gt; <span class="stReserved">false</span>
      |       }
      |   }
 personEq: org.scalactic.Equality[Person] = $anon$1@@2b29f6e7
@@ -86,7 +86,7 @@ of default equality:
 </p>
 
 <pre class="stExamples">
-scala&gt; Person("Joe", 29.0001) === Person("Joe", 29.0)
+scala&gt; <span class="stType">Person</span>(<span class="stQuotedString">"Joe"</span>, <span class="stLiteral">29.0001</span>) === <span class="stType">Person</span>(<span class="stQuotedString">"Joe"</span>, <span class="stLiteral">29.0</span>)
 res1: Boolean = true
 </pre>
 

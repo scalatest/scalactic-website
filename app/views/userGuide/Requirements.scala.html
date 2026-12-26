@@ -27,20 +27,20 @@ production code. Although it is recommended practice to supply helpful error mes
 don't. Instead of this:</p>
 
 <pre class="stREPL">
-scala&gt; val length = 5
+scala&gt; <span class="stReserved">val</span> length = <span class="stLiteral">5</span>
 length: Int = 5
 
-scala&gt; val idx = 6
+scala&gt; <span class="stReserved">val</span> idx = <span class="stLiteral">6</span>
 idx: Int = 6
 
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length, &quot;index, &quot; + idx + &quot;, was less than zero or greater than or equal to length, &quot; + length)
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">&quot;index, &quot;</span> + idx + <span class="stQuotedString">&quot;, was less than zero or greater than or equal to length, &quot;</span> + length)
 java.lang.IllegalArgumentException: <strong>requirement failed: index, 6, was less than zero or greater than or equal to length, 5</strong>
 	at scala.Predef$.require(Predef.scala:233)
 	...
 </pre>
 
 <p>People write simply:</p><p><pre class="stREPL">
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length)
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length)
 java.lang.IllegalArgumentException: <strong>requirement failed</strong>
 	at scala.Predef$.require(Predef.scala:221)
 	...
@@ -48,19 +48,27 @@ java.lang.IllegalArgumentException: <strong>requirement failed</strong>
 Such messages often end up in a log file or bug report, where a better error message can save time in debugging the problem.
 By importing the members of <code>Requirements</code> (or mixing in its companion trait), you'll get a more helpful error message
 extracted by a macro, whether or not a clue message is provided:</p><p><pre class="stREPL">
-scala&gt; import org.scalactic._
-import org.scalactic._</p><p>scala&gt; import Requirements._
-import Requirements._</p><p>scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length)
+scala&gt; <span class="stReserved">import</span> org.scalactic._
+import org.scalactic._
+
+scala&gt; <span class="stReserved">import</span> Requirements._
+import Requirements._
+
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length)
 java.lang.IllegalArgumentException: <strong>6 was greater than or equal to 0, but 6 was not less than or equal to 5</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequire(Requirements.scala:56)
-	...</p><p>scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length, &quot;(hopefully that helps)&quot;)
+	...
+
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">&quot;(hopefully that helps)&quot;</span>)
 java.lang.IllegalArgumentException: <strong>6 was greater than or equal to 0, but 6 was not less than or equal to 5 (hopefully that helps)</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequire(Requirements.scala:56)
 	...
 </pre></p><p>The <code>requireState</code> method provides identical error messages to <code>require</code>, but throws
 <code>IllegalStateException</code> instead of <code>IllegalArgumentException</code>:</p><p><pre class="stREPL">
-scala&gt; val connectionOpen = false
-connectionOpen: Boolean = false</p><p>scala&gt; requireState(connectionOpen)
+scala&gt; <span class="stReserved">val</span> connectionOpen = <span class="stReserved">false</span>
+connectionOpen: Boolean = false
+
+scala&gt; requireState(connectionOpen)
 java.lang.IllegalStateException: <strong>connectionOpen was false</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequireState(Requirements.scala:71)
 	...
@@ -69,21 +77,25 @@ violated a precondition, <code>IllegalArgumentException</code>, the <code>requir
 exception indicating an object's method was invoked when the object was in an inappropriate state for that method,
 <code>IllegalStateException</code>.</p><p>The <code>requireNonNull</code> method takes one or more variables as arguments and throws <code>NullArgumentException</code>
 with an error messages that includes the variable names if any are <code>null</code>. Here's an example:</p><p><pre class="stREPL">
-scala&gt; val a = 1
+scala&gt; <span class="stReserved">val</span> a = <span class="stLiteral">1</span>
 a: Int = 1
 
-scala&gt; val b = 2
+scala&gt; <span class="stReserved">val</span> b = <span class="stLiteral">2</span>
 b: Int = 2
 
-scala&gt; val c = 3
+scala&gt; <span class="stReserved">val</span> c = <span class="stLiteral">3</span>
 c: Int = 3
 
-scala&gt; val d = 4
+scala&gt; <span class="stReserved">val</span> d = <span class="stLiteral">4</span>
 d: Int = 4
 
-scala&gt; val e: String = null
-e: String = null</p><p>scala&gt; val f: java.util.Date = null
-f: java.util.Date = null</p><p>scala&gt; requireNonNull(a, b, c, d, e, f)
+scala&gt; <span class="stReserved">val</span> e: <span class="stType">String</span> = <span class="stReserved">null</span>
+e: String = null
+
+scala&gt; <span class="stReserved">val</span> f: java.util.<span class="stType">Date</span> = <span class="stReserved">null</span>
+f: java.util.Date = null
+
+scala&gt; requireNonNull(a, b, c, d, e, f)
 org.scalactic.exceptions.NullArgumentException: <strong>e and f were null</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequireNonNull(Requirements.scala:101)
 	...

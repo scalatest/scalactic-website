@@ -44,11 +44,11 @@ use the default equality with this syntax:
 </p>
 
 <pre class="stHighlighted">
-// In production code:
-<span class="stReserved">if</span> ((result === "hello")(decided by defaultEquality)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
+<span class="stLineComment">// In production code:</span>
+<span class="stReserved">if</span> ((result === <span class="stQuotedString">"hello"</span>)(decided by defaultEquality)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
 
-// In tests:
-result should equal ("hello") (decided by defaultEquality)
+<span class="stLineComment">// In tests:</span>
+result should equal (<span class="stQuotedString">"hello"</span>) (decided by defaultEquality)
 </pre>
 
 <p>
@@ -60,11 +60,11 @@ members of <code>StringNormalizations</code>, you could use the explicitly DSL l
 </p>
 
 <pre class="stHighlighted">
-// In production code:
-<span class="stReserved">if</span> ((result === "hello")(after being lowerCased)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
+<span class="stLineComment">// In production code:</span>
+<span class="stReserved">if</span> ((result === <span class="stQuotedString">"hello"</span>)(after being lowerCased)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
 
-// In tests:
-result should equal ("hello") (after being lowerCased and trimmed)
+<span class="stLineComment">// In tests:</span>
+result should equal (<span class="stQuotedString">"hello"</span>) (after being lowerCased and trimmed)
 </pre>
 
 <p>

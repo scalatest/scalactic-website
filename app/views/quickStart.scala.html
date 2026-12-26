@@ -40,16 +40,16 @@ Copy and paste these lines into the interpreter, one at a time:
 </p>
 
 <pre class="stHighlighted">
-import org.scalactic._
-import TypeCheckedTripleEquals._
-Some(1) === 2
-Some(1) === Some(2)
-1 === 1L
-1 === (1L: AnyVal)
-List(1, 2, 3) === Vector(1, 2, 3)
-import TraversableEqualityConstraints._
-List(1, 2, 3) === Vector(1, 2, 3)
-List(1, 2, 3) === Set(1, 2, 3)
+<span class="stReserved">import</span> org.scalactic._
+<span class="stReserved">import</span> TypeCheckedTripleEquals._
+<span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stLiteral">2</span>
+<span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stType">Some</span>(<span class="stLiteral">2</span>)
+<span class="stLiteral">1</span> === <span class="stLiteral">1L</span>
+<span class="stLiteral">1</span> === (<span class="stLiteral">1L</span>: <span class="stType">AnyVal</span>)
+<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+<span class="stReserved">import</span> TraversableEqualityConstraints._
+<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Set</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 </pre>
 
 <p>
@@ -59,9 +59,9 @@ the left- and right-hand types to be a subtype and/or supertype of each other:
 </p>
 
 <pre class="scala">
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 
-scala&gt; import TypeCheckedTripleEquals._
+scala&gt; <span class="stReserved">import</span> TypeCheckedTripleEquals._
 </pre>
 
 <p>
@@ -70,7 +70,7 @@ a subtype/supertype relationship, you'll get a compiler error:
 </p>
 
 <pre class="scala">
-scala&gt; Some(1) === 2
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stLiteral">2</span>
 -- [E172] Type Error: ---------------------------------------------------------
 1 |Some(1) === 2
   |             ^
@@ -87,7 +87,7 @@ itself, the code compiles (and at runtime yields false):
 </p>
 
 <pre class="scala">
-scala&gt; Some(1) === Some(2)
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">1</span>) === <span class="stType">Some</span>(<span class="stLiteral">2</span>)
 val res0: Boolean = false
 </pre>
 
@@ -97,7 +97,7 @@ generate a compiler error, even though if this were allowed to compile, it would
 </p>
 
 <pre class="scala">
-scala&gt; 1 === 1L
+scala&gt; <span class="stLiteral">1</span> === <span class="stLiteral">1L</span>
 -- [E172] Type Error: ---------------------------------------------------------
 1 |1 === 1L
   |        ^
@@ -116,7 +116,7 @@ yields <code>true</code>:
 </p>
 
 <pre class="scala">
-scala&gt; 1 === (1L: AnyVal)
+scala&gt; <span class="stLiteral">1</span> === (<span class="stLiteral">1L</span>: <span class="stType">AnyVal</span>)
 val res1: Boolean = true
 </pre>
 
@@ -126,7 +126,7 @@ supertype of each other:
 </p>
 
 <pre class="scala">
-scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 -- [E172] Type Error: ---------------------------------------------------------
 1 |List(1, 2, 3) === Vector(1, 2, 3)
   |                                 ^
@@ -144,9 +144,9 @@ other subtype of <code>GenSeqs</code>:
 </p>
 
 <pre class="scala">
-scala&gt; import TraversableEqualityConstraints._
+scala&gt; <span class="stReserved">import</span> TraversableEqualityConstraints._
 
-scala&gt; List(1, 2, 3) === Vector(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Vector</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 val res2: Boolean = true
 </pre>
 
@@ -156,7 +156,7 @@ an attempt to compare a <code>Seq</code> with a <code>Set</code> for equality wo
 </p>
 
 <pre class="scala">
-scala&gt; List(1, 2, 3) === Set(1, 2, 3)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) === <span class="stType">Set</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 -- [E172] Type Error: ---------------------------------------------------------
 1 |List(1, 2, 3) === Set(1, 2, 3)
   |                              ^
@@ -215,11 +215,11 @@ To include Scalactic in your Maven project, use:
 </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-&lt;groupId&gt;org.scalactic&lt;/groupId&gt;
-&lt;artifactId&gt;scalactic_@{majorMinorScalaVersion}&lt;/artifactId&gt;
-&lt;version&gt;@{latestVersion}&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+&lt;<span class="stReserved">groupId</span>&gt;org.scalactic&lt;/<span class="stReserved">groupId</span>&gt;
+&lt;<span class="stReserved">artifactId</span>&gt;scalactic_@{majorMinorScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
+&lt;<span class="stReserved">version</span>&gt;@{latestVersion}&lt;/<span class="stReserved">version</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
 <p>
