@@ -44,11 +44,10 @@ Given this definition you could use it with the <a href="@routes.UserGuide.expli
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">import</span> org.scalatest._
-<span class="stReserved">import</span> matchers.should.Matchers._
+<span class="stReserved">import</span> Explicitly._
 <span class="stReserved">import</span> TypeCheckedTripleEquals._
 
-(<span class="stLiteral">2.1</span> should === (<span class="stLiteral">2.0</span>)) (after being truncated)
+(<span class="stLiteral">2.1</span> === <span class="stLiteral">2.0</span>) (after being truncated) <span class="stLineComment">// returns true</span>
 </pre>
 
 <p>
