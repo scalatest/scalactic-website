@@ -17,7 +17,7 @@
 @import controllers.Application.scalatestScaladocsPageUrl
 @import controllers.Application.scaladocsPageUrl
 
-@userGuidePage("Constrained Equality") {
+@userGuidePage("Constrained equality") {
 
 <h1>Constrained equality</h1>
 
@@ -69,7 +69,7 @@ scala&gt; <span class="stLiteral">1</span> === <span class="stLiteral">1L</span>
 <p>
 Note that the latter case is an example of an over-protective type error. If this expression were allowed to compile and run, it would yield
 <code>true</code>, because in Scala an <code>Int</code> and a <code>Long</code> that have the same value are equal. One way to solve such errors is with a type
-ascription. In this case, you can case either side to <code>AnyVal</code>, a supertype of both <code>Int</code> and <code>Long</code>:
+ascription. In this case, you can ascribe either side the type <code>AnyVal</code>, a supertype of both <code>Int</code> and <code>Long</code>:
 </p>
 
 <pre class="stExamples">

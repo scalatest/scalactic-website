@@ -20,13 +20,11 @@
 
 <p>
 Scalactic was written by Bill Venners starting in 2012.
-The Scalactic library grew out of the ScalaTest 2.0 effort, it is small and can
-be used in production conveniently without depending on ScalaTest.
+The library grew out of the ScalaTest 2.0 effort. You can use it in production without depending on ScalaTest.
 </p>
 
 <p>
-Scalactic's source code is hosted together with ScalaTest, but deployed as different artifacts (ScalaTest Jar includes
-Scalactic also, but you can use Scalactic alone through the Scalactic Jar).  You can browse the source code:
+Scalactic and ScalaTest share a source repository and publish separate artifacts. Browse the source code here:
 </p>
 
 <p>
@@ -34,7 +32,7 @@ Scalactic also, but you can use Scalactic alone through the Scalactic Jar).  You
 </p>
 
 <p>
-You can git clone it to your local disk with this command
+To clone the repository, run this command:
 </p>
 
 <p>
@@ -47,46 +45,18 @@ To contribute, please fork the repo on your GitHub account, make your changes an
 
 <h2>Building ScalaTest/Scalactic</h2>
 
-<h3>Pre-Requisites</h3>
-
+<h3>Prerequisites</h3>
 <p>
-To build ScalaTest/Scalactic, you'll need:
-</p>
-
-<ul>
-  <li><a href="https://www.oracle.com/java/technologies/downloads/#java8">JDK 8</a></li>
-  <li><a href="https://www.scala-sbt.org/download.html">SBT</a></li>
-</ul>
-
-<p>
-and use the following options in your SBT launch file:
-</p>
-
-<p>
-<code>SBT_OPTS="-server -Xms512M -Xmx2048M -Dfile.encoding=UTF8 -Xss1M -XX:MaxPermSize=512M -XX:+UseConcMarkSweepGC -XX:+CMSIncrementalMode -XX:+DoEscapeAnalysis -XX:ReservedCodeCacheSize=64m"</code>
+See the <a href="https://github.com/scalatest/scalatest#building-scalatest">ScalaTest build instructions</a>
+for the required JDK, sbt version and memory settings.
 </p>
 
 <h3>Building and Running Tests</h3>
 
-<p>
-This command will build and run the regular tests:
-</p>
+<p>From the root of the cloned repository, run the regular tests with <code>sbt test</code>.
+To run the generated tests, use <code>sbt gentests/test</code>.</p>
 
-<p>
-<code>$ sbt test</code>
-</p>
-
-<p>
-To run generated tests, you'll need to increase maximum heap size to <code>-Xmx3072M</code>, and use this command instead:
-</p>
-
-<p>
-<code>$ sbt "project gentests" "test"</code>
-</p>
-
-<p>What it does is simply switch to <code>gentests</code> project and run <code>test</code>.</p>
-
-<h2>Issues Reporting</h2>
+<h2>Reporting Issues</h2>
 
 <p>
 Issues can be submitted here:

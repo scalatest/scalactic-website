@@ -21,7 +21,7 @@
 
 <h1>Requirements</h1>
 
-<p>The <a href='@scaladocsPageUrl("org.scalactic.Requirements")'>Requirements</a> trait that contains <code>require</code>, and <code>requireState</code>, and <code>requireNonNull</code> methods for checking pre-conditions
+<p>The <a href='@scaladocsPageUrl("org.scalactic.Requirements")'>Requirements</a> trait provides <code>require</code>, <code>requireState</code>, and <code>requireNonNull</code> methods for checking pre-conditions
 that give descriptive error messages extracted via a macro.</p><p>These methods of trait <code>Requirements</code> aim to improve error messages provided when a pre-condition check fails at runtime in
 production code. Although it is recommended practice to supply helpful error messages when doing pre-condition checks, often people
 don't. Instead of this:</p>
@@ -33,8 +33,8 @@ length: Int = 5
 scala&gt; <span class="stReserved">val</span> idx = <span class="stLiteral">6</span>
 idx: Int = 6
 
-scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">&quot;index, &quot;</span> + idx + <span class="stQuotedString">&quot;, was less than zero or greater than or equal to length, &quot;</span> + length)
-java.lang.IllegalArgumentException: <strong>requirement failed: index, 6, was less than zero or greater than or equal to length, 5</strong>
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">&quot;index, &quot;</span> + idx + <span class="stQuotedString">&quot;, was less than zero or greater than length, &quot;</span> + length)
+java.lang.IllegalArgumentException: <strong>requirement failed: index, 6, was less than zero or greater than length, 5</strong>
 	at scala.Predef$.require(Predef.scala:233)
 	...
 </pre>

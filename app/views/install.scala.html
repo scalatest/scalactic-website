@@ -27,7 +27,8 @@
 <h1>Installing Scalactic</h1>
 
 <p>
-<strong>Scalactic @{latestVersion}</strong> (the latest release for Scala 2.10.0+, 2.11.0+, 2.12.0+ 2.13.0+, and 3.1.0+)
+<strong>Scalactic @{latestVersion}</strong> (the latest release for Scala 2.10.0+, 2.11.0+, 2.12.0+, 2.13.0+, and 3.1.0+)
+</p>
 
 <ul>
 <li><a href="https://www.scalatest.org/release_notes/@{latestVersion}">Combined Scalactic/ScalaTest @{latestVersion} Release Notes</a></li>
@@ -42,22 +43,25 @@ The <a href="https://repo1.maven.org/maven2/org/scalactic/scalactic_@{majorMinor
 <h2>To include Scalactic @{latestVersion} in your <a href="https://www.scala-sbt.org">sbt</a> project</h2>
 
 <p>
-1. Add these lines to your build file:
+Add this line to <code>build.sbt</code>:
 </p>
 
 <pre class="stHighlighted">
 libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> %% <span class="stQuotedString">"scalactic"</span> % <span class="stQuotedString">"@{latestVersion}"</span>
 </pre>
 
-If you're using 3.x version and scala-js, you should use <code>%%%</code> instead in your project:
+<p>For a Scala.js project, use <code>%%%</code> instead of <code>%%</code>:</p>
 
 <pre class="stHighlighted">
 libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> %%% <span class="stQuotedString">"scalactic"</span> % <span class="stQuotedString">"@{latestVersion}"</span>
 </pre>
 
+<h3 id="supersafe-sbt">Optional SuperSafe plugin for Scala 2</h3>
 <p>
-2. If you're using 3.x version, we also recommend you also include the <a href="/supersafe">SuperSafe Community Edition</a> Scala compiler plugin for Scala 2.x (not supported for Scala 3.x), which will flag errors in your
-Scalactic code at compile time, by first adding this line to <code>~/.sbt/0.13/global.sbt</code> for sbt sbt 0.13.x and <code>~/.sbt/1.0/global.sbt</code> for sbt 1.x:
+To enable <a href="/supersafe">SuperSafe Community Edition</a> with sbt 1.x,
+add the Artima resolver to <code>~/.sbt/1.0/global.sbt</code>.
+For sbt 0.13.x, use <code>~/.sbt/0.13/global.sbt</code>.
+Scala 3 projects can skip these plugin steps.
 </p>
 
 <pre class="stHighlighted">
@@ -65,7 +69,7 @@ resolvers += <span class="stQuotedString">"Artima Maven Repository"</span> at <s
 </pre>
 
 <p>
-3. Then adding the following line to <code>project/plugins.sbt</code>:
+Then add the following line to <code>project/plugins.sbt</code>:
 </p>
 
 <pre class="stHighlighted">
@@ -73,13 +77,13 @@ addSbtPlugin(<span class="stQuotedString">"com.artima.supersafe"</span> % <span 
 </pre>
 
 <p>
-You are off and running! As a next step, visit the <a href="/user_guide">Getting Started</a> section of the user guide.
+Next, visit the <a href="/user_guide">Scalactic user guide</a>.
 </p>
 
 <h2>To include Scalactic @{latestVersion} in your Maven project</h2>
 
 <p>
-1. Add the following dependencies to your <code>pom.xml</code>:
+Add this dependency to your <code>pom.xml</code> for Scala 3. For Scala 2, replace <code>scalactic_3</code> with the artifact for your Scala binary version, such as <code>scalactic_2.13</code>.
 </p>
 
 <pre class="stHighlighted">
@@ -90,9 +94,11 @@ You are off and running! As a next step, visit the <a href="/user_guide">Getting
 &lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
+<h3 id="supersafe-maven">Optional SuperSafe plugin for Scala 2</h3>
 <p>
-2. If you're using 3.x version, we also recommend you also include the <a href="/supersafe">SuperSafe Community Edition</a> Scala compiler plugin for Scala 2.x (not supported for Scala 3.x), which will flag errors in your
-Scalactic code at compile time, by adding the following lines to your <code>pom.xml</code>:
+To enable <a href="/supersafe">SuperSafe Community Edition</a>, add the Artima repository
+under <code>project/repositories</code> in your <code>pom.xml</code>.
+Scala 3 projects can skip these plugin steps.
 </p>
 
 <pre class="stHighlighted">
@@ -103,6 +109,11 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
         &lt;<span class="stReserved">url</span>&gt;https://repo.artima.com/releases&lt;/<span class="stReserved">url</span>&gt;
     &lt;/<span class="stReserved">repository</span>&gt;
 &lt;/<span class="stReserved">repositories</span>&gt;
+</pre>
+
+<p>In <code>build/plugins</code>, add the compiler plugin to your existing <code>scala-maven-plugin</code> configuration:</p>
+
+<pre class="stHighlighted">
 &lt;<span class="stReserved">plugin</span>&gt;
     &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
     &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
@@ -115,18 +126,15 @@ Scalactic code at compile time, by adding the following lines to your <code>pom.
             &lt;/<span class="stReserved">compilerPlugin</span>&gt;
         &lt;/<span class="stReserved">compilerPlugins</span>&gt;
     &lt;/<span class="stReserved">configuration</span>&gt;
-    &lt;<span class="stReserved">executions</span>&gt;
-        ...
-    &lt;/<span class="stReserved">executions</span>&gt;
 &lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 <p>
 
-<em>Note: You need to use the exact Scala version in the artifactId, because compiler plugin depends on compiler API that's not binary compatible between Scala minor releases.</em>
+<em>Use the exact Scala compiler version in the SuperSafe <code>artifactId</code>, including the patch number.</em>
 </p>
 
 <p>
-You are off and running! As a next step, visit the <a href="/user_guide">Getting Started</a> section of the user guide.
+Next, visit the <a href="/user_guide">Scalactic user guide</a>.
 </p>
 
 <hr /> <!-- ############################################### -->
@@ -139,8 +147,8 @@ If you don't have it already, you'll also need Scala. You can use any 2.10, 2.11
 <li><a href="https://www.scala-lang.org/download/">Download the latest Scala release</a></li>
 </ul>
 
-<h2>Older Releases of ScalaTest and Scalactic</h2>
+<h2>Older Releases of Scalactic</h2>
 
-<p>For information on older releases, please visit the <a href="/older_releases">Older Releases</a> page.</p>
+<p>See the <a href="/release_notes">release notes</a> for each version or the <a href="/older_releases">installation instructions for older releases</a>.</p>
 
 }

@@ -104,7 +104,7 @@
 </pre>
 
 <p>
-    A compiler error for an equality comparison that would always yield false looks like:
+    In a fresh interpreter session, import <code>TypeCheckedTripleEquals</code> to catch a comparison that would always yield false:
 </p>
 
 <pre class="scala">
@@ -238,11 +238,11 @@ side-effecting loops a specified number of times, like this:
 <pre class="scala">
 <span class="stReserved">import</span> TimesOnInt._
 
-<span class="literal">3</span> times println(<span class="quotedString">"hello "</span>) <span class="lineComment">// Output: hello hello hello</span>
+<span class="literal">3</span> times print(<span class="quotedString">"hello "</span>) <span class="lineComment">// Output: hello hello hello</span>
 </pre>
 
 <p>
-You can also define an alternate <code>String</code> forms for types using <a href='@scaladocsPageUrl("org.scalactic.Prettifier")'><code>Prettifier</code></a>s
+You can also define alternative <code>String</code> representations for types using <a href='@scaladocsPageUrl("org.scalactic.Prettifier")'><code>Prettifier</code></a>s
 and create extractors for <code>Throwable</code>s via the <a href='@scaladocsPageUrl("org.scalactic.Catcher")'><code>Catcher</code></a> factory.
 </p>
 
