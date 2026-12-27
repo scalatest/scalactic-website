@@ -34,11 +34,11 @@ and the other &ldquo;bad&rdquo;
 <h2>The motivation for <code>Or</code></h2>
 
 <p>
-<code>Or</code> differs from Scala's <code>Either</code> type in that
-<code>Either</code> treats both its <code>Left</code> and <code>Right</code> alternatives in an identical manner, whereas
-<code>Or</code> treats its two alternatives differently: it favors
-<code>Good</code> over <code>Bad</code>.
-Because of this, it is more convenient to work with <code>Or</code>s
+<code>Or</code> differs from Scala's <code>Either</code> type in that the names of its two alternatives
+say which one is preferred. With <code>Either</code>, it is only a convention that a valid result goes on the
+<code>Right</code> and an error on the <code>Left</code>, whereas an <code>Or</code> is either
+<code>Good</code> or <code>Bad</code>.
+Because of this, code that uses <code>Or</code> is easier to read
 when you prefer one alternative over the other; for example, if one alternative represents a valid result
 and another represents an error.
 </p>
@@ -152,16 +152,13 @@ The new <code>parsePerson</code> method will return an <code>Either[String, Pers
 <pre class="stHighlighted">
 <span class="stReserved">def</span> parsePerson(inputName: <span class="stType">String</span>, inputAge: <span class="stType">String</span>): <span class="stType">Either</span>[<span class="stType">String</span>, <span class="stType">Person</span>] =
   <span class="stReserved">for</span> {
-    name &lt;- parseName(inputName).right
-    age &lt;- parseAge(inputAge).right
+    name &lt;- parseName(inputName)
+    age &lt;- parseAge(inputAge)
   } <span class="stReserved">yield</span> <span class="stType">Person</span>(name, age)
 </pre>
 
 <p>
-Note that <code>Either</code> requires you to add <code>.right</code>
-at the end of each generator in the <code>for</code> expression. Although the convention is to place the
-valid result on the right, you must explicitly (and repetitively) indicate that you've done so by transforming
-the <code>Either</code> to a <code>RightProjection</code> by invoking <code>.right</code> at each step.
+(Before Scala 2.12, you had to add <code>.right</code> at the end of each generator in the <code>for</code> expression.)
 Given this implementation, the <code>parsePerson</code> method will now short-circuit at the first sign
 of trouble (as it did when we used an <code>Option</code>), but you now get the first error message returned
 in a <code>Left</code>. Here are some examples:
@@ -185,7 +182,7 @@ parsePerson(<span class="stQuotedString">""</span>, <span class="stQuotedString"
 
 <p>
 Because <code>Or</code> declares one alternative to be &ldquo;good&rdquo; and the other &ldquo;bad,&rdquo;
-it is more convenient than <code>Either</code> in this kind of situation. One difference to note with
+it is clearer than <code>Either</code> in this kind of situation. One difference to note with
 <code>Or</code> is that the <code>Good</code> alternative is on the left, <code>Bad</code> on the right.
 The reason is that <code>Or</code> is designed to be written using infix notation, and placing the
 &ldquo;happy path&rdquo; first is more readable. For example, instead of writing:
@@ -257,8 +254,7 @@ Given these implementations, here's how you'd write the <code>parsePerson</code>
 </pre>
 
 <p>
-Because of <code>Or</code>'s attitude, you need not write <code>.good</code> at the end of
-each generator. <code>Or</code> will keep going so long as each step produces a <code>Good</code>,
+As with <code>Either</code>, the <code>for</code> expression will keep going so long as each step produces a <code>Good</code>,
 short circuiting at the first sign of a <code>Bad</code>. Here are a few invocations of this
 <code>parsePerson</code> method:
 </p>
