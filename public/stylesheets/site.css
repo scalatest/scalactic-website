@@ -130,7 +130,9 @@ main { min-width: 0; max-width: 46rem; margin: 0 auto; }
   }
   .with-side .side { grid-column: 1; grid-row: 1; padding-top: .5rem; }
   .with-side main { grid-column: 2; grid-row: 1; }
-  .to-side { display: none; }
+  /* The list is beside the article here, but after it for the tab key: this link shows itself when that reaches it */
+  .to-side { position: absolute; left: -100vw; margin: 0; }
+  .to-side:focus-within { left: 1rem; top: .5rem; padding: .5rem .75rem; background: var(--bg); }
 }
 
 @media (max-width: 55.99rem) {
