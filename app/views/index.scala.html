@@ -123,9 +123,9 @@ of <span class="stReserved">type</span> org.scalactic.<span class="stType">CanEq
 
 <p>
       Scalactic provides an &ldquo;<code>Either</code> with attitude&rdquo; named <a href='@scaladocsPageUrl("org.scalactic.Or")'><code>Or</code></a>, designed for
-      functional error handling. <code>Or</code> gives you
-      more convenient chaining of <code>map</code> and <code>flatMap</code> calls (and <code>for</code> expressions) than <code>Either</code> and, when, combined
-      with <a href='@scaladocsPageUrl("org.scalactic.Every")'><code>Every</code></a>, enables you to accumulate errors. <code>Every</code> is an ordered
+      functional error handling. Like <code>Either</code>, <code>Or</code> lets you
+      chain <code>map</code> and <code>flatMap</code> calls (and use <code>for</code> expressions), but its names say which alternative is the good one. When combined
+      with <a href='@scaladocsPageUrl("org.scalactic.Every")'><code>Every</code></a>, <code>Or</code> also enables you to accumulate errors. <code>Every</code> is an ordered
       collection of one or more elements. An <code>Or</code> is either <a href='@scaladocsPageUrl("org.scalactic.Good")'><code>Good</code></a> or
       <a href='@scaladocsPageUrl("org.scalactic.Bad")'><code>Bad</code></a>. An <code>Every</code> is either
       <a href='@scaladocsPageUrl("org.scalactic.One")'><code>One</code></a> or <a href='@scaladocsPageUrl("org.scalactic.Many")'><code>Many</code></a>. Here's an
