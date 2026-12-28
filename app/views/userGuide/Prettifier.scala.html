@@ -21,8 +21,7 @@
 <h1>Prettifier</h1>
 
 <p>
-A function that given any object will produce a &ldquo;pretty&rdquo; string representation of that object,
-where &ldquo;pretty&rdquo; is in the eye of the implementer.
+A <code>Prettifier</code> is a function that produces a readable string representation of an object.
 </p>
 
 <p>
@@ -48,7 +47,7 @@ in a ScalaTest assertion used <code>toString</code>, therefore, the error messag
 
 <p>
 To make it quicker to figure out why the assertion failed, ScalaTest <em>prettifies</em> the objects involved in
-the error message. The default <code>Prettifier</code> will place double quotes on either side of a <code>String</code>s
+the error message. The default <code>Prettifier</code> will place double quotes on either side of a <code>String</code>’s
 <code>toString</code> result:
 </p>
 
@@ -86,13 +85,9 @@ res3: String = "1"
 </pre>
 
 <p>
-Note: <code>Prettifier</code> is not parameterized (<em>i.e.</em>, <code>Prettifier[T]</code>, where <code>T</code> is the type
-to prettify) because assertions (including matcher expressions) in ScalaTest would then need to look up <code>Prettifier</code>s implicitly by type. This would slow
-compilation even though most (let's guess 99.9%) of the time in practice assertions do not fail, and thus 99.9% of the time no error messages need to be generated.
-If no error messages are needed 99.9% of the time, no prettification is needed 99.9% of the time, so the slow down in compile time for the implicit
-look ups is unlikely to be worth the benefit. Only a few types in practice usually need prettification for testing error message purposes, and those will be covered
-by the default <code>Prettifier</code>. A future version of ScalaTest will provide a simple mechanism to replace the default <code>Prettifier</code> with a
-custom one when a test actually fails.
+A <code>Prettifier</code> accepts a value of any type, so a single prettifier can format
+different types in the same error message. This avoids an implicit search for a separate
+prettifier for each type in an assertion, even when the assertion succeeds and no message is needed.
 </p>
 
 <p>

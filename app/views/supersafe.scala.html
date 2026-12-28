@@ -14,9 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.Application.latestSuperSafeVersion
 @import controllers.Application.scaladocsPageUrl
-@import controllers.Application.supersafeScalaVersion
 
 @nonHomePage("SuperSafe") {
 
@@ -90,38 +88,13 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
 <h2>Installation of SuperSafe Community Edition</h2>
 
 <p>
-If you are using sbt as your build tool, you can install the SuperSafe Community Edition by adding the following line to your project/plugins.sbt:
+SuperSafe for Scala 2 is published in the Artima Maven Repository.
+Add <code>https://repo.artima.com/releases</code> as a resolver before enabling the plugin.
+Follow the installation steps for your build tool:
 </p>
-
-<pre class="stGrayback">
-addSbtPlugin(<span class="stQuotedString">"com.artima.supersafe"</span> % <span class="stQuotedString">"sbtplugin"</span> % <span class="stQuotedString">"@{latestSuperSafeVersion}"</span>)
-</pre>
-
-<p>
-If you are using Maven as your build tool, you can install the community edition of SuperSafe by adding the compiler plugin to your <code>pom.xml</code>, like this:
-</p>
-
-<pre class="stGrayback">
-&lt;<span class="stReserved">plugin</span>&gt;
-    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
-    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
-    &lt;<span class="stReserved">configuration</span>&gt;
-        &lt;<span class="stReserved">compilerPlugins</span>&gt;
-            <b>&lt;<span class="stReserved">compilerPlugin</span>&gt;
-                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
-                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_@{supersafeScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
-                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
-            &lt;/<span class="stReserved">compilerPlugin</span>&gt;</b>
-        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
-    &lt;/<span class="stReserved">configuration</span>&gt;
-    &lt;<span class="stReserved">executions</span>&gt;
-        ...
-    &lt;/<span class="stReserved">executions</span>&gt;
-&lt;/<span class="stReserved">plugin</span>&gt;
-</pre>
-
-<p>
-Note: You need to use the exact Scala version in the artifactId, because compiler plugin depends on compiler API that's not binary compatible between Scala minor releases.
-</p>
+<ul>
+  <li><a href="/install#supersafe-sbt">sbt resolver and plugin settings</a></li>
+  <li><a href="/install#supersafe-maven">Maven repository and compiler plugin configuration</a></li>
+</ul>
 
 }

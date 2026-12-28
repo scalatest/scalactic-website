@@ -18,7 +18,6 @@
 @import controllers.Application.latestVersion
 @import controllers.Application.latestJar
 @import controllers.Application.majorMinorScalaVersion
-@import controllers.Application.baseScalaVersion
 
 @nonHomePage("Quick Start") {
 
@@ -26,17 +25,15 @@
 
 <p>
 A good way to get started with Scalactic is to try out its type-checking <code>===</code> operator in the Scala interpreter.
-First start Scala @{majorMinorScalaVersion}, including <a href="@{latestJar}">this Scalactic Jar file</a> on the classpath:
+Download <a href="@latestJar">the Scalactic JAR for Scala @{majorMinorScalaVersion}</a>. In the same directory, start the interpreter with Scala CLI (the <code>scala</code> command in Scala 3.5 and later):
 </p>
 
 <pre class="scala">
-$ scala -cp scalactic_@{majorMinorScalaVersion}-@{latestVersion}.jar
-Welcome to Scala @{baseScalaVersion} (...).
-Type in expressions for evaluation. Or try :help.
+$ scala repl -cp scalactic_@{majorMinorScalaVersion}-@{latestVersion}.jar
 </pre>
 
 <p>
-Copy and paste these lines into the interpreter, one at a time:
+Enter these lines one at a time. Four comparisons deliberately produce compiler errors. Continue with the next line after each error:
 </p>
 
 <pre class="stHighlighted">
@@ -138,9 +135,8 @@ scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <sp
 </pre>
 
 <p>
-Importing the members of <code>TraversableEqualityConstraints</code>s provides additional implicits that enable
-equality comparisons of collections that make sense for Scala. For example, any subtype of <code>GenSeq</code> can be compared with any
-other subtype of <code>GenSeqs</code>:
+Importing <code>TraversableEqualityConstraints</code> lets you compare different kinds of sequences
+when their element types satisfy the equality constraint. For example, you can compare a <code>List[Int]</code> with a <code>Vector[Int]</code>:
 </p>
 
 <pre class="scala">
@@ -151,7 +147,7 @@ val res2: Boolean = true
 </pre>
 
 <p>
-In addition, subtypes of <code>GenSet</code> can be compared with each other, as can subtypes of <code>GenMap</code>. But
+You can also compare two sets or two maps with compatible types. But
 an attempt to compare a <code>Seq</code> with a <code>Set</code> for equality won't compile, because it would always yield <code>false</code>:
 </p>
 
@@ -174,7 +170,7 @@ information, see the documentation for <a href='@scaladocsPageUrl("org.scalactic
 </p>
 
 <p>
-Like ScalaTest, Scalactic consists if discrete traits so that you can import only the implicits you need, minimizing potential conflicts and
+Like ScalaTest, Scalactic consists of discrete traits so that you can import only the implicits you need, minimizing potential conflicts and
 maximizing compiler speed. If you decide you'll want certain features of Scalactic generally, you can mix them into a singleton object and
 just import its members. Here's an example:
 </p>
@@ -207,11 +203,11 @@ To include Scalactic in your sbt project, simply add this line:
 </p>
 
 <pre class="stHighlighted">
-libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic_@{majorMinorScalaVersion}"</span> % <span class="stQuotedString">"@{latestVersion}"</span>
+libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> %% <span class="stQuotedString">"scalactic"</span> % <span class="stQuotedString">"@{latestVersion}"</span>
 </pre>
 
 <p>
-To include Scalactic in your Maven project, use:
+For a Scala 3 Maven project, add this dependency to your <code>pom.xml</code>:
 </p>
 
 <pre class="stHighlighted">
