@@ -110,6 +110,16 @@ body {
 
 .ad { text-align: center; overflow: hidden; }
 .ad img, .ad iframe { max-width: 100%; }
+/* Artima's ads.js writes fixed light-theme markup with document.write: a
+ * white background, #666 text, blue links, and a black logo image. Re-theme
+ * what it injects in dark mode; the !important flags are needed to beat its
+ * inline styles. The .ad wrapper only exists in the site template, so the
+ * doc pages keep the ad's original light look. */
+@media (prefers-color-scheme: dark) {
+  .ad div { background-color: transparent !important; color: var(--muted) !important; }
+  .ad a { color: var(--accent) !important; background-color: transparent !important; }
+  .ad img { filter: invert(1); }
+}
 
 .page { padding-top: 1.5rem; border-top: 1px solid var(--line); }
 main { min-width: 0; max-width: 46rem; margin: 0 auto; }
