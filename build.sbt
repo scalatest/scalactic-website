@@ -1,6 +1,6 @@
 lazy val root = (project in file(".")).settings(
   name := "scalactic",
-  version := "261018",
+  version := "261231",
   scalaVersion := "3.9.0",
   libraryDependencies ++= Seq(
     guice,
